@@ -1,0 +1,231 @@
+\section{Missing sums and translation layers}\label{sec:obstructions}
+
+\subsection{An equivalent obstruction}
+Return to the table modulo 13. The deleted entries have values \(0,5,6,7\), but 5 and 6 also
+occur elsewhere. A violation would require at least one more value to
+disappear. We therefore look at the missing values simultaneously.
+
+\begin{lemma}\label{lem:avoid}
+For fixed nonempty \(A,B\) in the range of Theorem~\ref{thm:main}, there
+exists a violating function if and only if some \(T\subseteq\Fp\) satisfies
+\[
+  |T|=p+4-m-n,\qquad |(A+b)\cap T|\le1\quad(b\in B).
+\]
+\end{lemma}
+\begin{proof}
+In a violation, \(|S|\le m+n-4\). Choose \(T\) of the stated size in the
+complement of \(S\). In row \(b\) the only possible hit of \(T\) is the
+deleted cell. Conversely, delete the cell giving that hit if it exists,
+and any cell otherwise. Every row now misses \(T\).
+\end{proof}
+
+We call such a triple an \emph{obstruction}. The identity
+\(a+b=t\) if and only if \((-t)+b=-a\) lets us replace
+\((A,T)\) by \((-T,-A)\) while keeping \(B\) fixed. Write \(X,Y\) for
+the ordered pair so obtained, with the smaller set first. Put
+\(x=|X|,\ y=|Y|,\ D=\Fp\setminus Y,\ d=|D|\). Then
+\[
+ n\le x=\min(m,p+4-m-n)\le y,\qquad
+ x+y+n=p+4,\qquad d=x+n-4 .
+\]
+In particular \(p\ge2x+n-4\). The original inequality \(m+2n\le p\)
+applies to the original column count. We will use the displayed symmetric
+relations after interchanging the sides.
+
+\subsection{Ordering the rows and columns}\label{sec:order}
+Suppose \(n\ge2\) and the ordinary sums admit weights
+\(w(a+b)=u(a)+v(b)\) where each of \(u,v\) takes distinct natural
+values on its own domain. Order the rows and columns by these weights.
+The \(n-2\) interior rows cannot forbid every column. Fix a column
+\(a_0\) allowed in all of them. Take the first row up to \(a_0\), the
+interior cells of column \(a_0\), and the last row from \(a_0\) onwards.
+The weights increase strictly on this path. It visits \(m+n-1\) cells,
+and only the two extreme rows can lose a cell. This proves the bound.
+
+In a violation, the ordinary sumset has size at most
+\(m+2n-4\le p-4\), since restoring one cell in each row adds at most
+\(n\) values. If either summand is an arithmetic progression, scale the
+step to one and cut the cycle at a missing sum. No translate of the
+progression in the table crosses this cut. Its index and the initial
+position of the translate give the two weights above. In particular,
+neither \(A\) nor \(B\) is a progression in an obstruction.
+
+\subsection{Counting shifts}\label{sec:layers}
+For sets \(P,Q\subseteq\Fp\), write \(P+Q=\{a+b:a\in P,\ b\in Q\}\),
+\(P-Q=P+(-Q)\), and \(P+u\) for the translate of \(P\) by \(u\).
+Complements are taken in \(\Fp\). We will use two standard estimates.
+For nonempty sets the \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Additive/CauchyDavenport.lean\#L198}{Cauchy--Davenport theorem}
+gives \(|P+Q|\ge\min(p,|P|+|Q|-1)\). If both sets have at least
+two elements and \(P\) is not an arithmetic progression, Vosper's
+theorem gives \(|P+Q|\ge\min(p-1,|P|+|Q|)\). In
+\leanfile[186]{Vosper}{vosper\_bound} we derive this form from
+Cauchy--Davenport by considering a smallest critical partner.
+
+Define the intersection count and its sublevel sets by
+\[
+ g(u)=|(X+u)\cap Y|,\qquad H_i=\{u\in\Fp:g(u)\le i\}.
+\]
+Thus \(B\subseteq H_1\). A shift \(u\) belongs to exactly \(x-g(u)\) of
+the sets \(H_0,\ldots,H_{x-1}\). Each pair in \(X\times D\) determines
+one shift taking its first entry to its second. Consequently
+\[
+ \sum_{i=0}^{x-1}|H_i|=xd.
+\]
+Using \(|P\setminus R|\le |P\setminus Q|+|Q\setminus R|\) on successive
+translates gives
+\[
+ g(u+v-w)\le g(u)+g(v)+g(w)+d-x.
+\]
+Indeed \(X+v\) and \(X+w\) have at least \(2x-g(v)-g(w)-d\) common
+points in \(D\). Hence \(H_i+(B-B)\subseteq H_{i+n-2}\).
+For \(H_i\ne\varnothing\), Cauchy--Davenport now gives
+\[
+ |H_{i+n-2}|\ge\min(p,|H_i|+|B-B|-1).
+\]
+For \(n\ge3\) and \(0\le\delta\le|B-B|-1\), starting at \(H_1\)
+and ignoring \(H_0\) yields
+\[
+ \sum_{i=0}^{x-2}\min\{p,n+\lfloor i/(n-2)\rfloor\delta\}
+ \le x(x+n-4).
+\]
+
+\begin{lemma}[Quadratic bound]\label{lem:quadratic}
+Every obstruction with \(n\ge3\) satisfies \(x\le(n-2)^2\).
+\end{lemma}
+\begin{proof}
+Put \(k=n-2\). Cauchy--Davenport permits \(\delta=2k+2\).
+Suppose \(x\ge k^2+1\). Since \(p\ge2(x-1)+k\), no truncation occurs
+in the first \(k^2\) terms. For \(1\le j\le k\) the first \(jk\)
+terms sum to \(jk(j(k+1)+1)\). For \(i\ge k^2\),
+\(\lfloor i/k\rfloor\ge k>i\bmod k\), so each further term is at
+least \(2i+k+2\), even after truncation. The sum of the \(x-1\)
+terms is at least \((x-1)(x+k)\). This exceeds \(x(x+n-4)\) by
+\(x-k>0\), a contradiction.
+\end{proof}
+
+\subsection{Common gaps in pairs of rows}\label{sec:gaps}
+Write
+\[
+ \lambda_X(u)=|(X+u)\setminus X|,\quad
+ L_i=\{u:\lambda_X(u)\le i\},\quad q_i=|L_i\setminus\{0\}|.
+\]
+We use the same loss notation for other sets and omit the subscript when
+the set is clear. Opposite shifts have equal loss, so \(q_i\) is even for
+odd \(p\). In the range \(n\ge3\), Vosper's theorem and the exclusion
+of progressions give \(|B-B|\ge2n\), hence at least \(2n+1\) by parity.
+Applying the same result to \(B+L_i\subseteq H_{i+1}\) gives
+\[
+ q_i>0\quad\Longrightarrow\quad |H_{i+1}|\ge\min(p-1,n+q_i+1).
+\]
+
+For each \(b\in B\), select \(x-1\) points of \((X+b)\cap D\).
+Let \(V_b\) be the \(r=n-3\) unselected positions of \(D\). Comparing two
+selected sets inside \(D\) gives
+\[
+ \lambda_X(b-c)+|V_b\cap V_c|\le r+1.
+\]
+A position of multiplicity \(t\) in these gap sets contributes \(t^2\)
+to the sum of all ordered intersections. For every integer \(j\ge0\)
+we have \(t^2\ge(2j+1)t-j(j+1)\). A nonzero row difference occurs
+at most \(n-2\) times, since \(n-1\) occurrences would make \(B\)
+a progression. The diagonal contributes \(nr\). Summing the inequalities
+over positions and then over levels yields
+\[
+ (2j+1)nr\le nr+(n-2)\sum_{i=1}^{r}q_i+d\,j(j+1).
+\]
+
+\subsection{Small row counts}\label{sec:small}
+One row already supplies enough sums for \(n\le2\). For three rows,
+a violation would leave exactly the same \(m-1\) sums in every row.
+It would follow that \(S-B\subseteq A\), contrary to
+\(|S-B|\ge m+1\). With four rows Lemma~\ref{lem:quadratic} gives
+\(x=d=4\). The first three positive layers have sizes at least
+\(4,4,10\), exceeding the budget \(xd=16\).
+
+Here is a short way to check the next three cases. We use the
+independent estimate \(x+8\le3n\) of Proposition~\ref{prop:linear}
+below, whose proof uses only the hit condition and the sizes.
+Put \(h_i=|H_i|\). Since \(B+(B-B)\subseteq H_{n-1}\), Vosper's
+theorem and \(|B-B|\ge2n+1\) give
+\[
+ h_{n-1}\ge\min(p-1,3n+1).
+\]
+Write \(P=\sum_{i=1}^{n-2}h_i,\ Q=\sum_{i=1}^{n-3}q_i\), and let
+\(N\) count the nonzero terms of \(Q\). The preceding subsection gives
+\[
+ (n-2)Q\ge 2jn(n-3)-d\,j(j+1),\qquad
+ P\ge\min\bigl(n(n-2)+Q+N,\ n(n-3)+p-1\bigr).
+\]
+The second alternative accounts for a layer reaching the cap \(p-1\).
+Recall that \(Q\) is even.
+
+\paragraph{Five rows.}
+Here \(5\le x\le7,\ p\ge17\). We have \(P\ge15,\ h_4\ge16\).
+The positive layers through \(x-1\) therefore cost at least
+\(15+16(x-4)>x(x+1)\) throughout this range.
+
+\paragraph{Six rows.}
+Now \(6\le x\le10,\ p\ge19\). Taking the better of \(j=1,2\)
+gives \(Q\ge6\) for \(x=6,7\) and \(Q\ge4\) otherwise.
+Thus \(P\ge31\) for \(x=6,7\) and \(P\ge29\) for \(8\le x\le10\).
+Also \(h_5\ge18\), improved to 19 for \(x=10\) since \(p\ge2x+2\).
+For \(x=6,\ldots,10\) the bounds on \(P+(x-5)h_5\) are respectively
+\(49,67,83,101,124\), each exceeding \(x(x+2)\).
+
+\paragraph{Seven rows.}
+Here \(7\le x\le13,\ p\ge23\). With \(j=1,2\), the bounds are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(x\) & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+Lower bound for \(Q\) & 12 & 10 & 8 & 8 & 6 & 6 & 6\\
+Lower bound for \(P\) & 49 & 46 & 44 & 44 & 42 & 42 & 42\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first column we used \(N\ge2\). Indeed at \(x=7\) the
+off-diagonal gap intersections total at least
+\(4\cdot7\cdot4-6\cdot10=52\). There are only 42 ordered pairs of
+distinct rows, so two share at least two gaps. Thus \(q_3,q_4>0\).
+
+We have \(h_5\ge10\) and \(h_6\ge22\). For \(x\le10\),
+\(P+22(x-6)>x(x+3)\) already. For \(x\ge11\) use also
+\[
+ h_{10}\ge\min(2x+3,h_5+14),\qquad h_{11}\ge2x+3,
+\]
+by Section~\ref{sec:layers}. At \(x=11\), if \(h_5\ge11\) the sum
+is at least \(42+4\cdot22+25=155>154\). Otherwise \(h_5=10\),
+so each \(q_i\) for \(1\le i\le4\) is at most two. Thus \(N\ge3\),
+\(P\ge44\), and \(h_{10}\ge24\) suffices. At \(x=12,13\) the bounds
+give totals at least 181 and 212, exceeding 180 and 208 respectively.
+
+The formal proofs in \leanfile[88]{Five}{Five}, \leanfile[144]{Six}{Six} and
+\leanfile[170]{Seven}{Seven} also treat larger \(x\) directly by iterating
+the layer bounds, without using Proposition~\ref{prop:linear}.
+
+\subsection{One internal hole}\label{sec:hole}
+Suppose \(B\) comes from the progression \(P(i)=u+i\delta\),
+\(0\le i\le n\), with \(\delta\ne0\), by omitting an internal term \(P(h)\).
+Reverse the order if necessary so \(2h\ge n\) and \(h<n\).
+If \(s\) is missing from \(A+\{P(0),\ldots,P(n-1)\}\), then for each
+\(a\in A\) the least representative \(j\) of \((s-a-u)/\delta\)
+satisfies \(j\ge n\). Give column \(a\) weight \(p-1-j\) and row
+\(P(i)\) weight \(i\). Their sum is less than \(p\) and represents
+\((a+P(i)-s)/\delta-1\). Section~\ref{sec:order} applies.
+
+Otherwise the first \(n\) progression terms already give every residue
+when added to \(A\). In a violation remove from \(T\) the forbidden
+sums in the rows \(B\setminus\{P(n)\}\), leaving a set \(V\) of size
+\(v\ge |T|-n+1\ge5\). Each \(t\in V\) must use the omitted term in
+any representation by the first \(n\) terms. Thus \(t-P(h)\in A\)
+and \(t-P(i)\notin A\) for \(0\le i<h\).
+If \(t-P(i)=s-P(j)\) for \(s,t\in V\) and \(0\le i<j<h\), then
+\(t-P(h-j+i)=s-P(h)\in A\), which is impossible. The map
+\((t,i)\mapsto t-P(i)\) therefore injects
+\(V\times\{0,\ldots,h-1\}\) into the complement of \(A\). Hence
+\[
+ vh\le p-m=|T|+n-4\le v+2n-5 .
+\]
+For \(n\ge4\) and \(v\ge5\) this contradicts
+\(2vh\ge vn>2(v+2n-5)\). Smaller row counts were handled above.

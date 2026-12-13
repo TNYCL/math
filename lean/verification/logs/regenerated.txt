@@ -1,0 +1,51 @@
+Python 3.13.2
+NumPy 2.5.5 SciPy 1.18.1
+p=29  certificates=7
+p=31  certificates=26
+p=37  certificates=47
+p=41  certificates=63
+p=43  certificates=65
+p=47  certificates=72
+p=53  certificates=90
+p=59  certificates=113
+p=61  certificates=123
+p=67  certificates=125
+p=71  certificates=101
+p=73  certificates=114
+p=79  certificates=105
+p=83  certificates=96
+p=89  certificates=102
+p=97  certificates=137
+p=101  certificates=120
+p=103  certificates=130
+p=107  certificates=112
+p=109  certificates=132
+p=113  certificates=107
+p=127  certificates=109
+p=131  certificates=96
+p=137  certificates=92
+p=139  certificates=99
+p=149  certificates=95
+p=151  certificates=113
+p=157  certificates=120
+p=163  certificates=115
+p=167  certificates=107
+p=173  certificates=105
+p=179  certificates=100
+p=181  certificates=110
+p=191  certificates=83
+p=193  certificates=90
+p=197  certificates=104
+p=199  certificates=101
+p=211  certificates=102
+p=223  certificates=100
+p=227  certificates=88
+p=229  certificates=100
+p=233  certificates=85
+p=239  certificates=83
+p=241  certificates=96
+p=251  certificates=75
+    1494 work/collection/reproduction/current.jsonl
+{'primes': 45, 'sizes': 41415, 'windows': 4355, 'weights': 197122, 'energy': 36, 'bands': 413315, 'after_price': 14564, 'losses': 18994, 'after_cube': 3547, 'peak_pairs': 231809, 'points': 35412, 'groups': 1494}
+All 45 table modules match the solution byte for byte.
+All 45 scan modules match the solution byte for byte.

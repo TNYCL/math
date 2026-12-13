@@ -1,0 +1,404 @@
+\section{Directions with few runs}\label{sec:directions}
+
+We now exploit the extra growth of \(B+Q\) when no direction makes
+\(B\) close to an arithmetic progression. This will bring the upper
+bound on \(x\) down to 96. Throughout this section write
+\[
+ r=\min_{u\ne0}\lambda_B(u).
+\]
+The expression \emph{growth by \(k\)} will stand for the inequality
+\[
+ |B+U|\ge\min(p-1,n+|U|+k-1)\qquad (|U|\ge2).
+\]
+It permits the use of \(q=1\) and this value of \(k\) in
+Section~\ref{sec:bonus}. We will also need the variants with cap \(p-3\)
+and three or four translates.
+
+\subsection{Compressing a short list of points}\label{sec:compress}
+Let \(Q\) have \(q\ge1\) points, let \(d_0\ne0\), and take an integer
+\(k\ge2\) with \(k^{q-1}<p\). Apply the partition argument of
+Section~\ref{sec:simul} to the \(q-1\) differences from a fixed point
+of \(Q\), divided by \(d_0\). Using \(k\) equal subintervals and the
+multipliers \(0,\ldots,k^{q-1}\) gives a difference
+\(1\le t\le k^{q-1}\). With \(te=d_0\), the set \(Q\) fits in a
+progression of step \(e\) with indices
+\[
+ 0,\ldots,2\lfloor(p-1)/k\rfloor .
+\]
+If the last index is \(L\) and \(nL<p\), the sums with the first
+\(L\) positions omit a residue. Cut there as in Section~\ref{sec:hole}.
+In the resulting order the least sum has a unique representation.
+Removing its summand from \(Q\) therefore decreases \(|B+Q|\) by at
+least one. In particular a smallest partner as in Lemma~\ref{lem:partner}
+has \(q=2\) whenever \(p>(2n)^{q-1}\), by taking \(k=2n\).
+
+Now take as \(Q\) just the \(r_0=\lambda_B(d_0)\) run starts of \(B\).
+Reinstating the runs, we can use a last index
+\(L=2\lfloor(p-1)/k\rfloor+nk^{r_0-1}\) for \(B\).
+Write \(s=\lambda_X(d_0)\). The weaker condition \(sL+xt<p\)
+suffices for the cut with \(X\). Indeed represent each sum with an
+index \(0\le i<L\) as \(a+u+ie\), \(a\in X\), choosing \(i\)
+maximal. Either \(a-d_0\notin X\), giving at most \(sL\) possibilities,
+or \(i+t\ge L\), giving at most \(xt\). In either case the total
+number of sums is too small to fill the circle.
+
+\subsection{A minimal partner with sparse overlaps}\label{sec:sparse}
+Take the smallest \(Q\) of Lemma~\ref{lem:partner} with parameter \(t\),
+and suppose in addition that
+\(|B+U|\ge\min(p-1,n+|U|+t)\) for all \(|U|\ge2\).
+Then \(|B+Q|=n+q+t\) and \(n+2q+t\le p\).
+If \(Q\) and \(Q+v\), \(v\ne0\), meet in at least two points, their
+union \(U\) and intersection \(V\) satisfy
+\[
+ |B+U|+|B+V|\le2|B+Q|.
+\]
+Since \(|U|\le2q-2\), the lower bound at \(U\) gives
+\(|B+V|\le n+|V|+t\), contradicting \(2\le |V|<q\).
+
+In particular \(Q\) contains no three-term progression. If \(q\ge4\)
+and \(n+2q+t+1\le p\), Vosper's theorem in the proof of
+Lemma~\ref{lem:partner} gives \(|Z|\ge q\).
+A second application, to \(Z-(Q\setminus\{v\})\), now gives
+\(2q-1\le q+t\), hence \(q\le t+1\).
+
+For \(t=1,2\) we have \(q\le t+3\) to start with. In our range
+\(n\ge9,\ p\ge3n\) the room condition just used holds, so \(q\le3\).
+If \(p>(2n)^2\), Section~\ref{sec:compress} reduces \(q\) to two.
+In that range we have growth by 3 for \(r\ge4\) and by 4 for \(r\ge5\).
+Indeed use Vosper for the initial lower bound, then apply the argument
+successively for \(t=1,2\). A two-element partner would give
+\(r\le t+2\). Without the size assumption on \(p\), this already
+gives growth by 3 for \(r\ge5\) and by 4 for \(r\ge6\).
+
+\subsection{A bound on the field size}\label{sec:flat}
+Suppose \(x\ge64\) and \(p\ge16x\). Put \(b=\lceil7x/8\rceil\).
+At least four shifts satisfy \(g\ge b\), since otherwise
+\(8xy\le 24x+7x(p-3)\), whereas \(8y>7p+3\).
+For \(1+s\le b\le c\) the difference \(F(1+s)-F(b)\) is at least
+\((b-1-s)(x-s)\). Hence \eqref{eq:bonus} requires
+\[
+ k(b-1-s)(x-s)<x^2
+\]
+whenever a shift has \(\lambda_B\ge k\) and \(\lambda_X\le s\) and
+the corresponding growth estimate holds. For \(r\le5\) use
+\((k,s)=(2,11)\), and for \(6\le r\le15\) use \((3,21)\), by
+\eqref{eq:loss}. For \(r\ge16\) use \(k=8\) and the direction with
+\(s\le x/2\) from Section~\ref{sec:half}. Each case contradicts the
+display. Thus \(p<16x\) for \(x\ge64\).
+
+Suppose instead that \(x\le63\) and \(p\ge49152\). We have \(x\le33\)
+by Section~\ref{sec:half}. At least four intersections have size \(x\).
+If \(r\ge5\), use \(k=4\) with the half-overlap direction as before.
+For \(r\le4\), take a minimizing step \(d_0\) and set
+\(s=\lambda_X(d_0)\). In the two-hit argument of
+Section~\ref{sec:absolute} the enlarged side has size \(x+s\), with
+\(n-r\) rows. Some translate of that side lies in \(Y\), since
+\((x+s)|D|<p\). The moment inequality of Lemma~\ref{lem:many}
+before its final estimate therefore yields
+\[
+ (4+s)(x+s+2)+2+4r\le r(x+s+2)+5(x+s)+4n.
+\]
+For \(r=4\), the full-intersection bound of Section~\ref{sec:half}
+with \(k=3\) and the half-overlap direction gives \(x\ge14\).
+The last display gives \(s\le7\), the full-intersection bound in
+direction \(d_0\) gives \(x\le14\), and repeating gives \(s\le6\)
+and \(x<14\). For \(r\le3\) the same two inequalities with \(k=2\)
+give in turn \(s\le6,\ x\le15,\ s\le5,\ x\le12\).
+Use \(k=15\) in Section~\ref{sec:compress}. Then \(t\le225\) and
+\[
+ sL+xt\le10\lfloor(p-1)/15\rfloor+16200<p.
+\]
+This orders the sums and rules out an obstruction. In combination with
+\(x<4096\), these arguments give \(p<2^{16}\).
+
+\subsection{A short relation between two directions}\label{sec:relation}
+
+\begin{lemma}\label{lem:relation}
+Let \(a,b\ne0\), \(s=\lambda_B(a)\), \(t=\lambda_B(b)\), and \(p\)
+be odd. If \(st<\min(n,p-n)\), there are integers \(i,j\) such that
+\[
+ ia=jb,\qquad 0<|i|\le t,\qquad 0<|j|\le s .
+\]
+\end{lemma}
+\begin{proof}
+Put \(\delta_a(z)=1_B(z)-1_B(z-a)\). If \(\delta_a(z)=1\), draw an
+arrow from \(z\) to \(z+b\). For \(-1\), reverse the arrow. Do the
+same for \(\delta_b\) in direction \(a\), reversing the sign convention.
+Track the horizontal and vertical increments of a directed walk as
+integers, with positive axes \(a,b\).
+
+Suppose the relation does not exist. The horizontal span of a walk is
+at most \(t\), and the vertical span at most \(s\). Indeed consider the
+first segment to exceed either bound. For a horizontal excess, track
+the first crossings of its \(t+1\) consecutive levels in the direction
+of the excess. There are only \(t\) possible starting residues of that
+sign. Two coincide, and the difference of their coordinates gives the
+forbidden relation. The horizontal difference is between 1 and \(t\)
+in absolute value. The vertical difference has absolute value at most
+\(s\) and cannot vanish since \(t<p\). The other excess is symmetric.
+
+Let \(H(z)\) be the largest vertical displacement of a walk ending at
+\(z\), allowing the empty walk. Then \(0\le H\le s\).
+For any function \(P\), a change of variables gives
+\[
+ \sum_z\delta_a(z)(P(z+b)-P(z))
+   =\sum_z\delta_b(z)(P(z+a)-P(z)).
+\]
+With \(P=H\), extending a maximizing walk along an arrow makes each
+left summand at least \(\delta_a(z)\), and each right summand at most
+zero. Since \(\sum\delta_a=0\), equality holds throughout. Thus
+\(H(z+b)=H(z)+1\) on the support of \(\delta_a\), and \(H(z+a)=H(z)\)
+on that of \(\delta_b\).
+
+Apply the identity in \(\Fp\) with
+\(P(z)=2zH(z)-bH(z)(H(z)+1)\). Its two sides are now
+\(-2an\) and \(2a\sum_z\delta_b(z)H(z)\).
+It follows that \(n+\sum_z\delta_b(z)H(z)\) is a multiple of \(p\).
+The sum is between \(-st\) and \(st\), so this integer lies strictly
+between 0 and \(p\), a contradiction.
+\end{proof}
+
+\subsection{Endpoints and two holes}\label{sec:endpoints}
+Use the original sets \(A,T\) for a moment. For \(d_0\ne0\) write
+\(r_0=\lambda_B(d_0)\), \(s=\lambda_A(d_0)\), \(t=\lambda_T(d_0)\).
+Let \(f(b)\) be the column of the unique hit in row \(b\), chosen
+arbitrarily if there is no hit. Put
+\[
+ W=\{b\in B:b-d_0\in B,\ f(b-d_0)=f(b)\}.
+\]
+Each distinct column used occurs at the beginning of a constant run,
+so \(|A\cap(T-B)|\le n-|W|\). For a hit \(y=a+b\), if both
+\(y-d_0\in T\) and \(b-d_0\in B\), the preceding row has its hit in
+the same column. Thus \(|T\cap(A+B)|\le |W|+r_0+t\), and
+\[
+ |A\cap(T-B)|+|T\cap(A+B)|\le n+r_0+t.
+\]
+
+Suppose \(B\) lies in a progression of step \(d_0\) with at most \(h\)
+holes and its first point occupied. Adding the full progression to \(A\)
+must cover the circle, since otherwise the cut gives an ordering.
+In the earliest representation of a residue missing from \(A+B\), the
+progression index is a hole and the column lies at the end of a run.
+There are at most \(sh\) missing residues. The dual estimate with
+\(-T\) bounds the number missing from \(T-B\) by \(th\). Consequently
+\[
+ m+|T|\le n+r_0+t+(s+t)h.
+\]
+Here \(r_0\le h+1\). If \(r_0<n\), then \(s,t\le r_0+6\) by
+\eqref{eq:loss}. Since \(m+|T|\ge2n+4\), we have
+\(n\le2h^2+16h+4\). This also holds if \(r_0=n\). In particular, for
+\(n\ge45\) no such progression with two holes exists.
+
+\subsection{Decreasing layers}\label{sec:peel}
+We use the layer argument of Hamidoune, Serra and Z\'emor~\cite[Theorem~7]{hsz}.
+Translate the smallest partner \(Q\) in Lemma~\ref{lem:partner} so that
+\(0\in Q\), and write \(N_i=(B+iQ)\setminus(B+(i-1)Q)\), where \(iQ\)
+denotes an iterated sumset. The transform in that lemma gives
+\(N_2-(Q\setminus\{0\})\subseteq N_1\). In fact
+\[
+ N_{i+1}-(Q\setminus\{0\})\subseteq N_i\qquad (i\ge1).
+\]
+For the induction step write a point of \(N_{i+1}\) as a point of
+\(N_i\) plus a step from \(Q\), apply the previous inclusion, and add
+back the step. A point in an earlier layer would put the original
+point in \(B+iQ\).
+
+If \(q=|Q|\ge3\), Cauchy--Davenport forces every subsequent nonempty
+layer to be smaller by at least \(q-2\). Since \(Q\) contains a
+nonzero element, the layers exhaust the complement of \(B\).
+Writing \(K=q+t\), we have \(|N_1|\le K\), whence
+\[
+ 2(p-n)\le K(K+1),\qquad
+ 2s(p-n)\le(K+s)^2\quad(1\le s\le q-2).
+\]
+The second estimate follows by allowing \(K\) points initially and then
+using \(K-s\) as the next bound, or directly by summing the positive
+terms of \(K,K-s,K-2s,\ldots\).
+
+In Section~\ref{sec:sparse} a partner with \(q=3\) would give
+\(2(p-n)\le20\) for \(t=1\) or \(2(p-n)\le30\) for \(t=2\).
+Thus growth by 3 holds for \(r\ge4,\ p\ge n+11\), and growth by 4
+for \(r\ge5,\ p\ge n+16\). The argument applies to an arbitrary
+nonempty set with the stated loss and room conditions.
+
+Also, if \(0\le t\le23,\ p-n\ge123\) and \(r\ge t+7\), we have
+growth by \(t+2\). Otherwise a smallest partner would have
+\(7\le q\le t+3\). The lower bound follows by taking any two of its
+translates, and the upper bound is from Lemma~\ref{lem:partner}.
+Putting \(s=q-2\) gives \(5\le s\le24\) and
+\(246s\le(2s+25)^2\), which is impossible throughout this interval.
+
+\subsection{Four or more translates}\label{sec:four}
+\begin{proposition}\label{prop:wide}
+In an obstruction with \(n\ge65\), every set \(Q\) of at least four
+elements satisfies
+\[
+ |B+Q|\ge\min(p-3,n+|Q|+2).
+\]
+\end{proposition}
+\begin{proof}
+Choose a smallest violating \(Q\). By Proposition~\ref{prop:strong}
+we have \(|B+Q|=n+q+1\). The negative complement of \(B+Q\) is also
+a candidate, hence \(n+2q+1\le p\). The union and intersection argument
+of Section~\ref{sec:sparse}, now for intersections of size at least four,
+gives \(|Q\cap(Q+v)|\le3\) for each \(v\ne0\).
+We have both \(n+11\le p\) and \(q+11\le p\). Applying the growth by 3
+criterion of Section~\ref{sec:peel} in both orders shows that each
+set admits a nonzero direction with loss at most three. In particular
+\(q\le6\). Moreover \(\lambda_B(u-v)\le q+1\) for any \(u,v\in Q\).
+
+\smallskip
+\noindent\emph{Putting \(Q\) in an interval.}
+Fix a direction \(d_0\ne0\) with \(\lambda_B(d_0)\le3\) and set
+\(K=q+1\le7,\ 6e=d_0\). Since \(3K<\min(n,p-n)\), every nonzero
+difference of \(Q\) has the form \(i d_0/j\), where
+\(|i|\le K,\ 1\le j\le3\), by Lemma~\ref{lem:relation}.
+In units of \(e\) each difference is represented by a multiple of
+\(6,3\) or 2 of absolute value at most \(6K,3K\) or \(2K\),
+respectively. Choose representatives relative to a fixed point.
+Their pairwise differences satisfy the same restrictions in the
+integers because \(18K<p\).
+
+If a difference is odd, all differences are divisible by three. Indeed
+from any third point one of the differences to the two endpoints
+is odd. Use 3 as the common divisor in this case, 6 if all differences
+are multiples of 6, and 2 otherwise. We obtain an interval with indices
+\(0,\ldots,L\), both endpoints occupied, of step \(a\) with
+\(ta=d_0,\ 1\le t\le3,\ L\le tK\).
+For \(t=2\), use an odd difference in units of \(a\), and for \(t=3\)
+one prime to 3. Subtracting the nearest multiple of \(d_0\) leaves
+\(\pm a\). The multiple has absolute value at most 3, since the chosen
+difference has absolute value at most \(K\) in units of \(a\).
+Subadditivity gives \(\lambda_B(a)\le K+9\), also true for \(t=1\).
+
+\smallskip
+\noindent\emph{Finding a cut.}
+If \(B\) contains no string of \(L\) consecutive terms of step \(a\),
+look for the first missing index from each \(b\in B\). For an index
+less than \(t\) go back one step, and otherwise go back \(t\) steps.
+Counting endpoints for each index gives
+\[
+ n\le(t-1)\lambda_B(a)+(L-t)_+\lambda_B(ta).
+\]
+The same argument applies to the complement, which has the same losses.
+As \(p-n\ge130\) and the right side is at most \(2\cdot16+21\cdot3=95\),
+there is a gap of length \(L\). Cutting there orders the sums.
+If \(q\ge5\), removing the first element of \(Q\) would leave a smaller
+violating set by Section~\ref{sec:compress}. Thus \(q=4\).
+Now the bound is at most \(2\cdot14+12\cdot3=64<n\), giving a filled
+interval of length \(L\) as well.
+
+\smallskip
+\noindent\emph{Counting holes in the integers.}
+Translate the two sets separately after cutting, obtaining
+\(U\subseteq[0,M]\), \(V\subseteq[0,L]\) in the integers with both
+endpoints occupied, \(M+L<p\), and \([j,j+L)\subseteq U\).
+Since \(0,L\in V\), the sumset contains \([j,j+2L)\).
+A missing sum \(w\) gives a hole of \(U\), namely \(w\) on the left
+or \(w-L\) on the right. This assignment is injective.
+
+If \(U\) has at least three holes, choose three of smallest distance
+from the left endpoint for holes to the left of the filled interval,
+and from the right endpoint for holes to its right, ranking the two
+lists together. If a missing sum \(w\) corresponds to a chosen left
+hole, all \(w-i\) for \(i\in V,\ i\le w\) must also be chosen holes.
+There are only three of them available, hence \(w<L\) and \(w\notin V\).
+On the right \(w>M\) and \(w-M\notin V\). A left and a right missing
+sum cannot correspond to the same hole \(z\) of \(V\). The terms
+\(i\in V\) with \(i\le z\) would require chosen holes on the left and
+the others on the right, four in total. Thus
+\[
+ |[0,M+L]\setminus(U+V)|
+ \le |[0,M]\setminus U|-3+|[0,L]\setminus V|.
+\]
+This gives \(|U+V|\ge n+6\), contrary to \(|U+V|=n+5\).
+So \(B\) lies in a progression with at most two holes, contrary to
+Section~\ref{sec:endpoints}.
+\end{proof}
+
+\subsection{A direction with at most 29 runs}\label{sec:29}
+Suppose \(x\ge70\) and \(r\ge30\). Section~\ref{sec:peel} with \(t=23\)
+gives growth by 25, since \(p-n=x+y-4\ge136\).
+If \(2y\ge3x\), there are at least four shifts with
+\(g\ge b=\lceil3x/5\rceil\). Otherwise
+\(xy\le n+3x+(x+y-7)(b-1)\), which is impossible in this range.
+Taking the half-overlap direction with \(s=\lambda_X\le x/2\),
+the argument of Section~\ref{sec:flat} gives
+\(25(b-1-s)(x-s)<x^2\). This contradicts
+\(25(b-1-s)\ge2x\) and \(x-s\ge x/2\). We may assume \(2y<3x\).
+
+Choose \(z\) with \(g(z)=c\) and put \(Z=X\cap(Y-z)\).
+From \(xy\le n+(x+y-4)c\) we get \(10c\ge3x+2y\).
+For \(b\in B\), at most one pair in \(Z\) has difference \(b-z\),
+by the hit bound in row \(b\). Counting pairs in \(Z\) gives a
+nonzero \(u\) for which \(C=Z\cap(Z-u)\) has size \(m'\) satisfying
+\[
+ c^2\le c+n+(p-n-1)m'.
+\]
+It follows that \(m'\ge2\) and \(28(m'-1)>x+y+n-8\).
+Indeed set \(a=y-x\). Otherwise \(28m'\le3x+a+20\), whence
+\(28(c^2-c-n)\le(2x+a-5)(3x+a+20)\).
+Using \(10c\ge5x+2a\) and \(n\le x\), the difference of the two
+sides multiplied by 25 is at least
+\[
+ 25x(x-67)+5(3x-103)a+3a^2+2500>0 .
+\]
+
+The set \(C\) has two placements in each of \(X,Y\).
+The level comparison of Section~\ref{sec:common}, with growth by 25,
+gives \(x+y+28(m'-1)\le|X-C|+|Y-C|\).
+For each \(b\in B\), the conditions \(z-b\in X-C\) and \(b\in Y-C\)
+cannot both hold. The first yields a hit in \(C+z\) and the second
+one from a column in \(C\). By uniqueness they are the same hit, so
+translating it by \(u\) would give another. Consequently
+\(|X-C|+|Y-C|\le2p-n\), a contradiction. This proves \(r\le29\).
+
+\subsection{The smaller side has at most 96 points}\label{sec:96}
+\begin{proposition}\label{prop:96}
+Every obstruction satisfies \(9\le n\le x\le96\).
+\end{proposition}
+\begin{proof}
+Suppose \(x\ge97\). Then \(2\le r\le29<n\) by
+Proposition~\ref{prop:linear} and Section~\ref{sec:29}.
+At least four shifts satisfy \(g\ge b=\lceil x/2\rceil\).
+Otherwise \(2xy\le2n+6x+(x+y-7)(x-1)\).
+For a minimizing step \(u\) we have \(\lambda_X(u)\le r+6\) by
+\eqref{eq:loss}. If \(s\) is an upper bound for this loss, then
+\eqref{eq:bonus} and \(2c\ge x+2\) require
+\[
+ 2k(b-1-s)(x-s)+6x+(x-n)x<2nx
+\]
+for the following choices.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Conditions & \(k\) & \(s\) & Growth estimate\\
+\midrule
+\(r\le3,\ n\le64\) & 2 & 9 & Proposition~\ref{prop:strong}\\
+\(r=4\)            & 3 & 10 & Section~\ref{sec:peel}\\
+\(5\le r\le12\)    & 4 & 18 & Section~\ref{sec:peel}\\
+\(13\le r\le20\)   & 8 & 26 & Section~\ref{sec:peel}, \(t=6\)\\
+\(21\le r\le29\)   & 16 & 35 & Section~\ref{sec:peel}, \(t=14\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, \(r=4\) would require \(3(x-22)(x-10)+6x<2x^2\).
+In each row substitute \(x=97+v,\ v\ge0\), use \(2b\ge x\), and
+bound \(n\) by 64 in the first row and by \(x\) elsewhere. The
+inequality fails in all five cases.
+
+It remains to consider \(r\le3,\ n\ge65\). At least two shifts
+outside \(B\) have \(g\le10\). In fact \(B+\{0,u,-u\}\) has at
+least \(n+4\) points by Proposition~\ref{prop:strong}. Adding one more
+step gives at least \(n+5\) points with \(g\le19\).
+At thresholds \(F(b)\le h<F(10)\) the comparison in
+Section~\ref{sec:bonus} gains two. For \(F(b)\le h<F(19)\) it gains
+at least three. If \(|U|\le2\), then \(|V|\ge5\) suffices, and
+otherwise Proposition~\ref{prop:wide} applies to \(U\cup\{0\}\).
+Thus
+\[
+ 2(b-10)(x-9)+(b-19)(x-18)+x+4c+(x-n)c\le nx .
+\]
+Substitution rules out \(x=97\). For \(x\ge98\) use
+\(x^2-108x+1044>0\) and \(2b\ge x\) to obtain the contradiction.
+\end{proof}

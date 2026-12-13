@@ -1,0 +1,60 @@
+\section{Formal statements and reproducibility}\label{sec:verification}
+
+\subsection{Matching the question}
+The function in Ouyang's
+\href{https://arxiv.org/pdf/2503.09121v3\#page=4}{Conjecture~1.13}
+has domain \(B\) and codomain \(A\). The forbidden pairs are
+\((f(b),b)\). The map need not be injective. The equality construction
+uses the same column in several rows when \(n\ge3\).
+Theorem~\ref{thm:main} addresses the nonempty case. The precise
+classification for the empty case is in Section~\ref{sec:extremal}.
+
+The public statement \leanfile[40]{Exact}{ouyang\_explicit} uses only Lean
+and Mathlib definitions. Both \(a\) and \(b\) are elements of the
+corresponding finite sets. The cardinalities in the final inequality
+are cast to integers before subtraction. The identity
+\leanfile[16]{Exact}{sumset\_formula} equates the set of allowed sums with
+the union of the rows used in the proof.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration in the \texttt{Ouyang} namespace\\
+\midrule
+Theorem~\ref{thm:main} & \leanfile[40]{Exact}{ouyang\_explicit}\\
+All empty-set exceptions & \leanfile[29]{Exact}{ouyang\_explicit\_iff}\\
+Theorem~\ref{thm:minimum} & \leanfile[69]{Exact}{exact\_minimum}\\
+Theorem~\ref{thm:coefficient} & \leanfile[167]{Coefficient}{coefficient\_iff}\\
+Failure for every \(c<2\) & \leanfile[144]{Coefficient}{coefficient\_failure}\\
+Example~\ref{ex:seventeen} & \leanfile[188]{Coefficient}{lev\_seventeen}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{14\baselineskip}
+\subsection{Checking the proof}
+The \href{\library/README.md}{verification instructions} pin Lean
+and Mathlib to version 4.36.0. From the \texttt{lean/} directory,
+\texttt{./verify.sh} builds the solution, checks the final statements
+and their axioms, verifies the worked examples, and runs the separate
+integer calculation. The additional \texttt{--replay} option submits
+the local declarations to the Lean kernel again after loading the
+external dependencies. The
+\href{\library/verification/Audit.lean}{extended audit} lists the
+axioms of 201 selected results. The final theorems use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The \href{\library/verification/external.sh}{export script} extracts
+twelve results and their dependencies for checking with a fresh Lean
+kernel or with Nanoda. The exploratory search and the optimization
+solver are absent from those dependencies. Separate
+\href{\library/ComparatorChallenges/README.md}{comparator questions}
+give four independent statements with explicit placeholders. The
+solution imports none of these questions. The \guide{} links to the
+verification records and explains the scope of each check.
+
+\paragraph{Authorship and review.}
+The research, formalization and exposition were developed with
+assistance from OpenAI Codex. Machine verification concerns the formal
+statements and their proofs. Their correspondence with the source
+question and the mathematical exposition remain open to independent
+scholarly review. No claim of priority is made.

@@ -1,0 +1,10 @@
+438 size triples. All expected sizes and affine class counts match.
+p=19  2 sizes, 560 cyclic classes
+p=23  9 sizes, 7,331 cyclic classes
+p=29  30 sizes, 300,022 cyclic classes
+p=31  40 sizes, 938,984 cyclic classes
+p=37  75 sizes, 27,132,193 cyclic classes
+p=41  102 sizes, 345,638,450 cyclic classes
+p=43  118 sizes, 859,768,836 cyclic classes
+p=47  153 sizes, 11,477,976,885 cyclic classes
+Total 529

@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[thicklines]{cancel}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={How many sums survive a row deletion?},
+ pdfauthor={Tuna Yucel},pdfcreator={Tuna Yucel - tunayucel.com},
+ pdfsubject={A worked guide to function-restricted sumsets in prime fields},
+ bookmarksnumbered=true}
+\newcommand{\rooturl}{https://github.com/TNYCL/math/blob/main}
+\newcommand{\preprint}{\rooturl/preprints/Function-restricted-sumsets-in-prime-fields-December-13-2026}
+\newcommand{\paper}[2]{\href{\preprint/paper.pdf\#page=#1}{#2}}
+\definecolor{strike}{HTML}{932F24}
+\renewcommand{\CancelColor}{\color{strike}}
+\newcommand{\remove}[1]{\cancel{#1}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{How many sums survive a row deletion?}
+\author{Tuna Yucel - \href{https://tunayucel.com}{tunayucel.com}}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Write the sums of two sets in a table. Cross out one cell in each row.
+A value disappears only when every copy has been crossed out. We use
+two small tables to explain Ouyang's question~\cite{ouyang}, its sharp bound, and the
+role of the size condition. A third example illustrates how integer
+arithmetic rules out a whole family of possible counterexamples.
+\end{abstract}
+
+\section{Four deletions, two missing values}\label{sec:example}
+Work modulo 13, so adding 13 leaves a number unchanged. Use columns
+\(A=\{0,1,2,3,4\}\) and rows \(B=\{0,1,2,3\}\). The entry in column
+\(a\) and row \(b\) is \(a+b\). In the first row cross out the first
+cell. In each other row cross out the last cell.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}c rrrrr l@{}}
+\toprule
+\(b\backslash a\) & 0 & 1 & 2 & 3 & 4 & Values left in the row\\
+\midrule
+0 & \(\remove{0}\) & 1 & 2 & 3 & 4 & \(1,2,3,4\)\\
+1 & 1 & 2 & 3 & 4 & \(\remove{5}\) & \(1,2,3,4\)\\
+2 & 2 & 3 & 4 & 5 & \(\remove{6}\) & \(2,3,4,5\)\\
+3 & 3 & 4 & 5 & 6 & \(\remove{7}\) & \(3,4,5,6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the eight original values \(0,\ldots,7\), only 0 and 7 disappear.
+For instance, the crossed-out 5 in row 1 still occurs in rows 2 and 3.
+The 16 surviving cells give just six different sums.
+Could some other choice leave only five?
+
+Look at just the first and last rows before deletion. Together they
+already contain every value from 0 to 7. A sum can disappear only if
+we cross out a copy in one of those two rows. We have just two such
+deletions, so at least six values survive even if we ignore the middle
+rows. For arbitrary sets the extreme rows need not cover all the sums.
+
+\begin{theorem}[Ouyang's question, nonempty case]
+Let \(p\) be prime. Use \(m\) distinct columns and \(n\) distinct rows
+modulo \(p\), with \(1\le n\le m\) and \(m+2n\le p\).
+After crossing out any one cell in each row, at least \(m+n-3\)
+distinct sums remain.
+\end{theorem}
+
+Here \(5+2\cdot4=13\), so the theorem guarantees \(5+4-3=6\).
+This table attains that number. In fact, among all \(5^4=625\)
+deletion patterns for these particular sets, 38 leave six values,
+236 leave seven and 351 leave eight. The table shows one way to
+attain the minimum. The \paper{1}{paper} proves the bound for all
+admissible sets and all choices of deleted cells.
+
+\newpage
+\section{Why the size condition matters}\label{sec:example17}
+Could we replace \(m+2n\le p\) by the simpler \(m+n<p\)?
+Consider the following example from a construction of Lev~\cite{lev}.
+Work modulo 17. The row labelled \(-j\) means subtraction by \(j\)
+followed by reduction modulo 17. For instance, \(0-2\) gives 15.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}c rrrrrrrrr@{}}
+\toprule
+\(b\backslash a\) & 0 & 5 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\midrule
+0 & \(\remove{0}\) & 5 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\(-1\) & 16 & \(\remove{4}\) & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\(-2\) & 15 & \(\remove{3}\) & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+\(-3\) & 14 & \(\remove{2}\) & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\(-4\) & 13 & \(\remove{1}\) & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\(-5\) & 12 & \(\remove{0}\) & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+\(-6\) & 11 & 16 & \(\remove{4}\) & 5 & 6 & 7 & 8 & 9 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Read the crossed-out cells from top to bottom. Their values are
+\(0,4,3,2,1,0,4\). Every occurrence of \(0,1,2,3,4\) has been
+crossed out. Conversely, row 0 supplies 5 and \(10,\ldots,16\).
+Column 10 in rows \(-1,\ldots,-4\) supplies \(9,8,7,6\). Thus
+\[
+ S=\{5,6,\ldots,16\},\qquad |S|=12<9+7-3=13 .
+\]
+The proposed weaker condition holds since \(9+7=16<17\).
+Here \(9+2\cdot7=23>17\), so the original size condition fails.
+For these fixed sets exactly one of the \(9^7=4{,}782{,}969\) deletion
+patterns leaves twelve values.
+
+\subsection{Every coefficient smaller than two fails}
+The same idea works at larger scales. For \(k\ge5\) and a prime
+\(p\ge3k\), take columns \(0,k,2k,2k+1,\ldots,p-1\) and rows
+\(0,-1,\ldots,-(k+1)\). Delete column 0 in the first row, \(2k\)
+in the last, and \(k\) in all others. In row \(-j\) only a column
+between \(j\) and \(j+k-1\) could give a value below \(k\). There is
+just one such column, and we deleted it. Column \(2k\) in rows
+\(-1,\ldots,-k\), together with row 0, supplies every value from
+\(k\) to \(p-1\).
+Here \(m=p-2k+2\) and \(n=k+2\), so
+\[
+ m+2n=p+6,\qquad |S|=m+n-4 .
+\]
+Given any real \(c<2\), choose \(k\) with \((2-c)(k+2)>6\).
+Then \(m+cn=p+6-(2-c)(k+2)<p\), yet the lower bound fails.
+This proves that 2 is the smallest coefficient that works uniformly.
+
+\subsection{What if there are no rows?}
+With one row the answer is \(m-1\), since translation preserves
+distinctness. With no rows the sumset is empty. For instance, modulo
+5, use four columns and no rows. The proposed lower bound would be
+\(4+0-3=1\) and the actual count is zero. This explains exactly why
+the nonempty hypothesis matters when \(m\ge4\).
+
+\newpage
+\section{How a statement about all primes becomes finite}
+
+\subsection{Look at the missing values}
+Let \(f(b)\) denote the column crossed out in row \(b\). The survivors
+form the set
+\[
+ S=\{a+b \bmod p:a\in A,\ b\in B,\ a\ne f(b)\}.
+\]
+To violate the bound, at most \(m+n-4\) residues could survive.
+At least \(p+4-m-n\) residues would be missing. Pick that many of
+them and call the resulting set \(T\).
+
+Before deletion row \(b\) contains \(A+b=\{a+b:a\in A\}\).
+This row can meet \(T\) in at most one place. If two entries belonged
+to \(T\), deleting one cell could never remove both. Conversely, if
+a set \(T\) of that size meets each row at most once, deleting the
+unique hit wherever it occurs hides all of \(T\). These two observations
+give the equivalence
+\[
+ \begin{gathered}
+ \text{Some deletion pattern leaves at most }m+n-4\text{ sums}\\
+ \Updownarrow\\
+ \text{Some }T\text{ of size }p+4-m-n\text{ satisfies }
+ |(A+b)\cap T|\le1\text{ for every }b\in B .
+ \end{gathered}
+\]
+
+In the table modulo 13 the actual missing values are
+\(\{0,7,8,9,10,11,12\}\). A violation would require eight.
+Adding 1 to this particular set would put both 0 and 1 in row 0.
+Adding any of \(2,3,4\) has the same problem, and adding 5 or 6
+would put two entries in the last row. This explains the constraint.
+To exclude every pattern we must also exclude other choices of \(T\).
+
+\subsection{Three reductions}
+The \paper{2}{main proof} calls a triple \(A,B,T\) satisfying the
+conditions above an obstruction. Write \(x=\min(m,|T|)\).
+\begin{enumerate}
+\item \textbf{Exchange the two sides.} The equation \(a+b=t\) is
+equivalent to \((-t)+b=-a\). The rows stay fixed when we exchange
+the columns and the missing values and negate both sets. We can
+therefore start on the side with \(x\) elements.
+\item \textbf{Bound the sizes.} Count how many entries two translates
+share. If many translates change very little, the rows have nearly
+consecutive runs. If few do, the translates together cover too many
+positions for the hit condition to hold. Sections 2--6 of the paper
+show that an obstruction would require
+\(9\le n\le x\le96\) and \(29\le p\le251\).
+\item \textbf{Test integer frequencies.} The bounds leave 45 primes
+and 41,415 possible triples \((p,n,x)\). Many sets give the same
+triple. The proof records how often each intersection size and each
+translation loss occurs. Each obstruction would give a valid set of
+counts. An impossibility for the counts excludes all the corresponding
+sets at once.
+\end{enumerate}
+
+\newpage
+\section{How to check the last step}
+
+\subsection{From three minima to a contradiction}
+Take \(p=31\), ten rows, ten columns and 15 missing values.
+Suppose a proposed table meets the conditions of the
+\paper{22}{worked example in Section 8.2}. That example gives six
+inequalities satisfied by the counts. Multiplying each by a positive
+integer and adding the known totals gives an upper bound \(K\).
+On the other hand, each of 31 shifts must contribute at least \(L_G\),
+and each of the 30 nonzero shifts must additionally contribute at
+least \(L_X+L_Y\). Here are the minimum contributions.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contribution & Number of terms & Minimum per term\\
+\midrule
+Intersection count & 31 & \(L_G=-2\,861\,276\,032\)\\
+Loss on the first side & 30 & \(L_X=170\,080\,000\)\\
+Loss on the second side & 30 & \(L_Y=-189\,768\,300\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries are signed because a known equality may be multiplied by
+a negative integer. Compute the gap between the lower and upper bounds.
+\[
+ \begin{aligned}
+ 31L_G+30(L_X+L_Y)&=-89\,290\,205\,992,\\
+ K&=-90\,011\,332\,800,\\
+ 31L_G+30(L_X+L_Y)-K&=721\,126\,808>0 .
+ \end{aligned}
+\]
+The lower bound exceeds the upper bound. No table can have these
+properties. The paper gives the six inequalities and explicit formulas for
+computing the three minima in 28 evaluations.
+
+\subsection{Why the check covers every case}
+The full proof uses 4,355 integer certificates. Each excludes a range
+of values. A separate argument in Lean shows that every potential
+counterexample must reach a range that has been excluded.
+Both parts are essential. A long list of contradictions would say
+nothing about a case missing from the list.
+
+\paragraph{Try it.}
+Download the \href{\preprint/table.html}{interactive table} and change a
+crossed-out cell. To check the example counts independently, run
+\texttt{python3 verification/illustration\_counts.py} in the
+\texttt{lean/} directory. The
+\href{\rooturl/lean/docs/001.md}{theorem map} gives the exact formal
+statements. The \href{\rooturl/lean/README.md}{verification instructions}
+explain how to check the full proof.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{lev}
+V.~F. Lev, \href{https://www2.math.ethz.ch/EMIS/journals/EJC/Volume_7/PDF/v7i1r4.pdf}{Restricted set addition in groups, II},
+\emph{Electron. J. Combin.} \textbf{7} (2000), R4.
+\bibitem{ouyang}
+M.~Ouyang, \href{https://arxiv.org/pdf/2503.09121v3\#page=4}{On restricted sumsets with bounded degree relations},
+\emph{Mathematika} \textbf{71} (2025), e70045, Conjecture 1.13.
+\end{thebibliography}
+\end{document}

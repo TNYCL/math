@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{enumitem,booktabs,needspace}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,breaklinks=true]{hyperref}
+\hypersetup{pdftitle={Function-restricted sumsets in prime fields},
+  pdfauthor={Tuna Yucel},pdfcreator={Tuna Yucel - tunayucel.com},
+  pdfsubject={An exact minimum and the optimal linear size condition in Ouyang's Conjecture 1.13},
+  pdfkeywords={restricted sumsets, additive combinatorics, prime fields, Lean 4},
+  bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt,leftmargin=*}
+\setlist[itemize]{itemsep=3pt,topsep=5pt,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\repository}{https://github.com/TNYCL/math}
+\newcommand{\library}{\repository/blob/main/lean}
+\newcommand{\leanfile}[3][1]{\href{\library/Ouyang/#2.lean\#L#1}{\texttt{\small #3}}}
+\newcommand{\guide}{\href{\library/docs/001.md}{formalization guide}}
+\title{Function-restricted sumsets in prime fields}
+\author{Tuna Yucel - \href{https://tunayucel.com}{tunayucel.com}}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Let \(A,B\) be nonempty subsets of a prime field of order \(p\), with
+\(|B|\le |A|\). For each \(b\in B\), forbid one summand \(f(b)\in A\).
+We prove that at least \(|A|+|B|-3\) distinct sums remain whenever
+\(|A|+2|B|\le p\), as conjectured by Ouyang. The bound is attained at every
+admissible pair of sizes with \(|B|\ge2\). A construction of Lev shows that
+the coefficient \(2\) cannot be decreased. The proof bounds a hypothetical
+counterexample by \(p\le251\) and eliminates the remaining cases by integer
+certificates. The reduction and the finite verification are formalized in Lean~4.
+\end{abstract}
+\input{sections/01_introduction}
+\input{sections/02_obstructions}
+\input{sections/03_growth}
+\input{sections/04_moments}
+\input{sections/05_directions}
+\input{sections/06_prime}
+\input{sections/07_distributions}
+\input{sections/08_certificates}
+\input{sections/09_extremal}
+\input{sections/10_verification}
+\input{references}
+\end{document}

@@ -1,0 +1,59 @@
+work/collection/negative/P029.lean:54:43: error: Tactic `decide` proved that the proposition
+  testList
+      { m := { p := 29, n := 9, x := 9, y := 15, q := 3, k := 2 },
+          windows :=
+            [{ sl := 4, sh := 4, bl := 7, bh := 7, cl := 7, ch := 8 },
+              { sl := 4, sh := 4, bl := 8, bh := 8, cl := 8, ch := 8 },
+              { sl := 4, sh := 4, bl := 7, bh := 7, cl := 9, ch := 9 },
+              { sl := 4, sh := 4, bl := 8, bh := 8, cl := 9, ch := 9 }] }.m
+      { m := { p := 29, n := 9, x := 9, y := 15, q := 3, k := 2 },
+          windows :=
+            [{ sl := 4, sh := 4, bl := 7, bh := 7, cl := 7, ch := 8 },
+              { sl := 4, sh := 4, bl := 8, bh := 8, cl := 8, ch := 8 },
+              { sl := 4, sh := 4, bl := 7, bh := 7, cl := 9, ch := 9 },
+              { sl := 4, sh := 4, bl := 8, bh := 8, cl := 9, ch := 9 }] }.windows
+      [{ avgG := -11310352285292770, avgX := 888718460605008, avgY := 255659317122288, extra := 0,
+          lowG := -84578562269943898, lowX := 5289331648942944, lowY := 406927255042591,
+          lines :=
+            [{ factor := 0, rule := Rule.first }, { factor := 10017127155128704, rule := Rule.next },
+              { factor := 6129918661489964, rule := Rule.move true 4 },
+              { factor := 2627107997781413, rule := Rule.move true 5 },
+              { factor := 6059766298429849, rule := Rule.move false 4 },
+              { factor := 3366536832461022, rule := Rule.move false 5 }, { factor := 12360341, rule := Rule.cube 2 1 },
+              { factor := 78272748613, rule := Rule.square 4 3 }, { factor := 16255626, rule := Rule.cube 4 3 }] },
+        { avgG := -15217811181799640, avgX := 3736309680032393, avgY := 1287834305426294, extra := 0,
+          lowG := -106267256706960539, lowX := 25436208667360617, lowY := 8974467873420504,
+          lines :=
+            [{ factor := 90556002759351728, rule := Rule.first },
+              { factor := 8168152121202421, rule := Rule.move true 4 },
+              { factor := 5481375193718929, rule := Rule.move true 5 },
+              { factor := 3069168738455394, rule := Rule.move true 6 },
+              { factor := 4314631057427992, rule := Rule.move false 4 },
+              { factor := 4403296832268261, rule := Rule.move false 5 },
+              { factor := 4949580060808462, rule := Rule.move false 6 }, { factor := 7188993, rule := Rule.cube 3 4 },
+              { factor := 88990151804, rule := Rule.square 4 3 }] },
+        { avgG := -12735892181194516, avgX := 3177012901276846, avgY := 229619872015860, extra := 0,
+          lowG := -101182884015457044, lowX := 22836023117450718, lowY := 365480769868190,
+          lines :=
+            [{ factor := 77530240574548256, rule := Rule.first }, { factor := 13905658008008076, rule := Rule.next },
+              { factor := 5292097287484103, rule := Rule.move true 4 },
+              { factor := 6186991602888197, rule := Rule.move true 5 },
+              { factor := 3813818293484122, rule := Rule.move true 7 },
+              { factor := 5442566214887996, rule := Rule.move false 4 },
+              { factor := 3023647897160734, rule := Rule.move false 5 },
+              { factor := 70300502720, rule := Rule.square 4 3 }, { factor := 5700041, rule := Rule.cube 4 5 }] },
+        { avgG := -17040423200503302, avgX := 4991593832966774, avgY := 1606334486478806, extra := 0,
+          lowG := -122544567026392693, lowX := 36433328904723510, lowY := 12527279459353176,
+          lines :=
+            [{ factor := 89779422484636240, rule := Rule.first }, { factor := 990069112414619, rule := Rule.next },
+              { factor := 8707141122167611, rule := Rule.move true 4 },
+              { factor := 6530355841625701, rule := Rule.move true 5 },
+              { factor := 4353570561083802, rule := Rule.move true 6 },
+              { factor := 2176785280541898, rule := Rule.move true 7 },
+              { factor := 6465661052286198, rule := Rule.move false 4 },
+              { factor := 4354424790315172, rule := Rule.move false 5 },
+              { factor := 2639045327463728, rule := Rule.move false 6 },
+              { factor := 1319522663731854, rule := Rule.move false 7 }, { factor := 93281359, rule := Rule.cube 0 1 },
+              { factor := 80885303231, rule := Rule.square 4 3 }] }] =
+    true
+is false

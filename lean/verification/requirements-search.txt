@@ -1,0 +1,3 @@
+# Only needed to search for new coefficients. Verification needs neither package.
+numpy==2.5.5
+scipy==1.18.1

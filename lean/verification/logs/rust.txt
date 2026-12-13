@@ -1,0 +1,14 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/bin/explore.rs (work/collection/cargo/debug/deps/explore-a1eb93466945296e)
+
+running 2 tests
+test tests::rollback_restores_both_histograms ... ok
+test tests::incremental_count_matches_direct_count ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s
+
+     Running unittests src/main.rs (work/collection/cargo/debug/deps/ouyang_search-2fd46b535f0981b5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,46 @@
+p= 29  sizes=   3  points=   9  certificates=  7
+p= 31  sizes=   7  points=  86  certificates= 26
+p= 37  sizes=  21  points= 166  certificates= 47
+p= 41  sizes=  33  points= 185  certificates= 63
+p= 43  sizes=  41  points= 211  certificates= 65
+p= 47  sizes=  55  points= 261  certificates= 72
+p= 53  sizes=  81  points= 352  certificates= 90
+p= 59  sizes= 110  points= 426  certificates=113
+p= 61  sizes= 121  points= 434  certificates=123
+p= 67  sizes= 155  points= 469  certificates=125
+p= 71  sizes= 179  points= 388  certificates=101
+p= 73  sizes= 192  points= 405  certificates=114
+p= 79  sizes= 233  points= 409  certificates=105
+p= 83  sizes= 251  points= 362  certificates= 96
+p= 89  sizes= 297  points= 430  certificates=102
+p= 97  sizes= 360  points= 646  certificates=137
+p=101  sizes= 395  points= 611  certificates=120
+p=103  sizes= 414  points= 724  certificates=130
+p=107  sizes= 449  points= 634  certificates=112
+p=109  sizes= 467  points= 743  certificates=132
+p=113  sizes= 506  points= 644  certificates=107
+p=127  sizes= 653  points= 716  certificates=109
+p=131  sizes= 699  points= 611  certificates= 96
+p=137  sizes= 769  points= 609  certificates= 92
+p=139  sizes= 793  points= 717  certificates= 99
+p=149  sizes= 923  points= 651  certificates= 95
+p=151  sizes= 949  points= 783  certificates=113
+p=157  sizes=1028  points= 823  certificates=120
+p=163  sizes=1116  points= 909  certificates=115
+p=167  sizes=1175  points= 891  certificates=107
+p=173  sizes=1263  points= 962  certificates=105
+p=179  sizes=1358  points=1088  certificates=100
+p=181  sizes=1392  points=1209  certificates=110
+p=191  sizes=1557  points=1263  certificates= 83
+p=193  sizes=1591  points=1394  certificates= 90
+p=197  sizes=1661  points=1337  certificates=104
+p=199  sizes=1698  points=1456  certificates=101
+p=211  sizes=1920  points=1497  certificates=102
+p=223  sizes=2158  points=1487  certificates=100
+p=227  sizes=2235  points=1370  certificates= 88
+p=229  sizes=2272  points=1482  certificates=100
+p=233  sizes=2340  points=1366  certificates= 85
+p=239  sizes=2436  points=1363  certificates= 83
+p=241  sizes=2467  points=1477  certificates= 96
+p=251  sizes=2592  points=1356  certificates= 75
+{'primes': 45, 'sizes': 41415, 'windows': 4355, 'weights': 197122, 'energy': 36, 'bands': 413315, 'after_price': 14564, 'losses': 18994, 'after_cube': 3547, 'peak_pairs': 231809, 'points': 35412, 'groups': 1494}

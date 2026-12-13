@@ -1,0 +1,177 @@
+\section{The second moment and stronger growth}\label{sec:moment}
+
+Put \(r_Z(u)=|Z\cap(Z+u)|\), so that \(\lambda_Z(u)=|Z|-r_Z(u)\).
+Let \(c=\max_u g(u)\). From now on an unqualified sum over shifts runs
+over \(\Fp\). We have \(\sum g=xy\), \(\sum r_X=x^2\), and
+\[
+ E:=\sum_b g(b)^2=\sum_u r_X(u)r_Y(u).
+\]
+Both sides of the last equality count quadruples satisfying
+\(a+b=t,\ a'+b=t'\) with \(a,a'\in X\) and \(t,t'\in Y\).
+The right side groups the quadruples by \(u=a'-a=t'-t\).
+
+\begin{proposition}\label{prop:linear}
+In every obstruction with \(n\ge4\) one has
+\[
+ 2c\ge x+2,\qquad
+ x+4c+(x-n)c+(y-x)(x-c)\le nx,\qquad
+ x+8\le3n .
+\]
+\end{proposition}
+\begin{proof}
+The rows in \(B\) have at most one hit each, so
+\(xy\le n+(x+y-4)c\). If \(2c\le x+1\), we would have
+\[
+ 0\ge 2xy-2n-(x+y-4)(x+1)=(y-x)(x-1)+2(x-n)+4>0 .
+\]
+
+The key step is to compare two nonnegative weights. Write
+\(a_+=\max(a,0)\) and put
+\[
+ F(z)=(c-z)(x+1-z),\qquad
+ W(u)=(c-1-\lambda_Y(u))_+r_X(u).
+\]
+Translating a row \(b\in B\) by \(u\) can increase the intersection by
+at most the loss of either set. Thus
+\[
+ g(b+u)\le1+\min(\lambda_X(u),\lambda_Y(u)),\qquad
+ W(u)\le F(g(b+u)).
+\]
+For every integer \(k\ge0\), let \(U=\{u\ne0:W(u)>k\}\) and
+\(V=\{b\notin B:F(g(b))>k\}\). Then
+\(B+(U\cup\{0\})\subseteq B\cup V\).
+A point attaining \(c>1\) is absent from the latter union.
+Cauchy--Davenport gives \(n+|U|\le n+|V|\). Summing over \(k\) yields
+\[
+ \sum_{u\ne0}W(u)\le\sum_{b\notin B}F(g(b)).
+\]
+This comparison avoids any choice of an ordering of the shifts.
+
+Let \(L=y+1-c\). Since \(r_X(u)r_Y(u)\le Lr_X(u)+W(u)\), retaining
+the exact contribution at \(u=0\) gives
+\[
+ E+Lx\le xy+Lx^2+\sum_{b\notin B}F(g(b)).
+\]
+Now
+\[
+ \sum_b F(g(b))=pc(x+1)-(c+x+1)xy+E,\qquad
+ \sum_{b\in B}F(g(b))\ge nc(x+1)-n(c+x).
+\]
+The energy cancels. Substitution of \(p=x+y+n-4\) gives the middle
+inequality in the proposition. Drop the nonnegative term
+\((y-x)(x-c)\) and use \(2c\ge x+2\) to obtain
+\(8x+x^2+8\le3nx+2n\). If \(x\ge3n-7\), this forces \(x+8\le2n\),
+which is impossible.
+\end{proof}
+
+For example, when \(n=20\) the quadratic bound allows \(x=324\),
+whereas Proposition~\ref{prop:linear} gives \(x\le52\). A bound for the
+smaller side alone still leaves the size of the field uncontrolled.
+
+\subsection{Uniqueness of the two-run direction}\label{sec:two}
+A \emph{run} in direction \(a\ne0\) is a maximal string of consecutive
+occupied positions in step \(a\). A nonempty proper set \(Z\) has exactly
+\(\lambda_Z(a)\) runs in that direction.
+
+\begin{lemma}\label{lem:two}
+For \(n\ge8\), all nonzero directions with \(\lambda_B(a)\le2\)
+agree up to sign.
+\end{lemma}
+\begin{proof}
+A single run and a progression with one hole have already been excluded.
+If such an \(a\) exists there are exactly two runs. In coordinates of
+step \(a\), choose the origin and orientation so that they occupy
+\([0,l)\) and \([l+g,l+g+s)\), with gaps of lengths \(2\le g\le w\).
+Here \(l+s=n\) and \(w\ge n\) since \(p\ge3n\).
+Write another direction up to sign as \(ka\), where \(1\le k<p/2\),
+and assume it has loss at most two.
+
+If \(k\le w\), the last \(\min(k,s)\) points of the second run fall
+in a gap. At most \((l-k)_+\) points reach the first run and at most
+\(s\) reach the second. Both \(\min(k,l)\) and \(\min(k,s)\) are
+therefore at most two. Since \(l+s\ge8\), we have \(k\le2\).
+A shift by two would lose at least three points across the two gaps,
+so \(k=1\).
+
+If \(k>w\), each run is disjoint from its own translate. Consequently
+\(|l-s|\le2\). Set \(r=p-2k\). We have \(0<r\le g\), so a shift by
+\(ra\) loses at least \(\min(r,l)+\min(r,s)\) points. Its loss is at
+most four by applying the step \(ka\) twice. Hence \(r\le2\), and
+oddness of \(p\) forces \(r=1\). In direction \(ka\) both gaps are also
+at least two. Two steps in that direction lose at least three points,
+contrary to \(2ka=-a\).
+\end{proof}
+
+\subsection{A growth estimate for three or more translates}\label{sec:strong}
+We use the following special case of the inverse sumset principle of
+Hamidoune and R{\o}dseth~\cite{hr}. The proof uses their Davenport transform.
+
+\begin{proposition}\label{prop:strong}
+In an obstruction with \(n\ge8\), every \(Q\subseteq\Fp\) with
+\(|Q|\ge3\) satisfies
+\[
+ |B+Q|\ge\min(p-3,n+|Q|+1).
+\]
+\end{proposition}
+\begin{proof}
+Take a smallest counterexample \(Q\), put \(q=|Q|\) and \(U=B+Q\).
+Then \(|U|\le n+q\) and \(|U|\le p-4\). A progression cannot be
+such a partner. Indeed the first two consecutive translates enlarge \(B\)
+by at least two. Each subsequent translate adds at least one point
+until the circle is full. Equality would require exactly two runs and
+an increase of only one on the third translate, forcing a gap of length one.
+
+For \(u\in Q\) form \(Z=(U+Q)\setminus(U+u)\).
+Then \(|Z|\ge\min(4,q)\). Otherwise Cauchy--Davenport forces equality
+with \(q\le4\) and \(|U+Q|\le p-2\), and Vosper makes \(Q\) a progression.
+
+For \(z\in Z\) put \(C_z=\{v\in Q:z-v\notin U\}\).
+This proper subset contains \(u\). The sets \(B+C_z\) and
+\(z-(Q\setminus C_z)\) are disjoint subsets of \(U\), whence
+\(|B+C_z|\le n+|C_z|\). By minimality, \(|C_z|\le2\).
+In particular \(\lambda_B(v-u)\le2\) whenever \(v\in C_z\).
+
+Set \(N_u=\{v\in Q:\lambda_B(v-u)\le2\}\). Then
+\(Z-(Q\setminus N_u)\subseteq U\setminus(B+u)\). If \(N_u\ne Q\),
+Cauchy--Davenport gives \(|Z|+q-|N_u|-1\le q\). In either case
+\(|N_u|\ge\min(3,q-1)\). Every point thus has a neighbour, and
+Lemma~\ref{lem:two} puts all neighbouring differences in one pair
+\(\{a,-a\}\). Choose \(u\in Q\) with \(u-a\notin Q\).
+Then \(|N_u|\le2\), forcing \(q=3\). Three points each having a
+neighbour in this direction must be consecutive, the excluded case.
+\end{proof}
+
+\subsection{Eight rows}\label{sec:eight}
+Write \(h_i=|H_i|\). Let \(M_i\) count ordered pairs of distinct rows
+whose difference lies in \(L_i\). By Lemma~\ref{lem:two} at most two
+directions occur \(n-2\) times, and all others occur at most \(n-3\)
+times. Thus \(M_i\le(n-3)q_i+2\). If \(q_i>0\), then \(q_i\ge2\)
+and Proposition~\ref{prop:strong} gives
+\[
+ h_{i+1}\ge\min(p-3,n+q_i+2).
+\]
+
+For \(n=8\), we have \(p\ge29\) and \(8\le x\le16\).
+If \(q_i=0\), then \(M_i=0\) and \(h_{i+1}\ge8\).
+Otherwise \(h_{i+1}\ge12\) and \(M_i+8\le5(h_{i+1}-8)\), also
+when the cap \(p-3\) applies, since \(M_i\le64\).
+The common-gap count in Section~\ref{sec:gaps} gives
+\[
+ \sum_{i=1}^{5}M_i\ge80j-(x+4)j(j+1).
+\]
+Taking \(j=2\) forces \(q_5>0\). For \(x\le13\) the lower bound
+exceeds 56, so two rows share at least two gaps and \(q_4>0\).
+
+When \(x=8\), taking \(j=3\) gives \(\sum M_i\ge96\). For
+\(P=\sum_{i=1}^6 h_i\) this yields \(5P\ge240+96+16=352\),
+hence \(P\ge71\). Since \(B-B\subseteq L_6\) and \(|B-B|\ge17\),
+we have \(q_6\ge16\) and \(h_7\ge26\). This already costs 97,
+exceeding \(xd=96\).
+
+For \(9\le x\le16\) the bounds
+\(5P+6(x+4)\ge408\) and \(h_7\ge26\) apply.
+The inclusion \(H_i+B-B\subseteq H_{i+6}\) gives in addition
+\(h_{11}\ge28\) when \(x\le13\) and \(h_{13}\ge37\) when \(x\ge14\).
+Summing the monotone layer bounds up to \(x-1\) exceeds \(xd\)
+in each case, as checked by \leanfile[155]{Eight}{at\_most\_eight\_rows}.
+It follows that a violation requires \(n\ge9\).

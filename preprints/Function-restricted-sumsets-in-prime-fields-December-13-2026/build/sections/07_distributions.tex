@@ -1,0 +1,236 @@
+\section{Integer distributions for the finite range}\label{sec:distributions}
+
+\subsection{The parameters}\label{sec:parameters}
+We have reduced the problem to a finite one, but listing all pairs of
+subsets of a field of order 251 would still be prohibitive. We use
+only the frequencies of three integer-valued functions, namely \(g\),
+\(\lambda_X\) and \(\lambda_Y\). Every obstruction supplies these
+frequencies. We can discard information about which individual shift
+produces which value, provided the resulting conditions are necessary.
+
+Since \(3n\le p\) and \(n\ge9\), the prime lies in \([29,251]\).
+We also have \(y\ge |T|\ge n+4\). The complete initial range is
+\[
+ n\le x\le\min\left(96,(n-2)^2,3n-8,p-2n,
+                   \left\lfloor\frac{p+4-n}{2}\right\rfloor\right),
+ \qquad y=p+4-x-n.
+\]
+Impose \(2(p-n-4)\le x(x-1)\) for \(p\ge81\).
+These tests leave 41,415 triples \((p,n,x)\) over 45 primes.
+One such triple can represent many pairs of sets.
+
+Write
+\[
+ r=\min_{u\ne0}\lambda_B(u),\qquad
+ s=\min_{u\ne0}\min(\lambda_X(u),\lambda_Y(u)).
+\]
+We know \(2\le r<n\). The lower bound excludes a single run, and the
+upper bound follows by taking a difference of two distinct points of
+\(B\). Also \(1\le s\le\min(\lfloor x/2\rfloor,r+6)\) by
+Cauchy--Davenport, Section~\ref{sec:half}, and \eqref{eq:loss}.
+The following intervals cover the range of \(r\). The scan skips a
+band when its lower endpoint is at least \(n\).
+\[
+ \begin{gathered}
+ [2,3],\quad\{4\},\quad\{5\},\quad\{6\},\quad[7,8],\quad[9,10],\\
+ [11,14],\quad[15,18],\quad[19,23],\quad[24,29],\quad[30,99].
+ \end{gathered}
+\]
+For each interval \([\ell,h]\), use \(r\ge\ell\) to choose \(k\),
+taking \(q=3\) for \(k=2\) and \(q=1\) otherwise, so that
+\begin{equation}\label{eq:growth}
+ |B+Q|\ge\min(p-q,n+|Q|+k-1)\qquad(|Q|\ge3).
+\end{equation}
+Proposition~\ref{prop:strong} supplies \(k=2\). For \(k=3,4\) the
+condition \(\ell\ge k+1\) suffices by Section~\ref{sec:peel}, since
+\(p\ge n+16\). If \(\ell\ge2k\), Lemma~\ref{lem:partner} applies
+with \(t=k-2\).
+
+For other trials let \(t=k-2,\ \ell\ge t+3\). A failure of
+\eqref{eq:growth} for \(k>2\) gives a smallest partner \(V\),
+\(|V|=m'\ge2\), with \(|B+V|\le\min(p-2,n+m'+t)\).
+We have \(m'\le t+3\) and \(\ell\le m'+t\) by taking two of its
+points. Thus \(m'\ge3\). Section~\ref{sec:peel} requires
+\[
+ \begin{cases}
+  2(p-n)\le (3+t)(4+t) & \text{if }m'=3,\\
+  2(m'-2)(p-n)\le (2m'+t-2)^2 & \text{if }m'\ge4 .
+ \end{cases}
+\]
+If every possible \(m'\) fails its test, this \(k\) is valid.
+The verification starts with \(k=2\) and tries larger values.
+Any certified choice suffices.
+
+\subsection{Two large intersections}\label{sec:peaks}
+Let \(c\) be the maximum of \(g\) and \(b\) its \((q+1)\)-st largest
+value, with repetitions counted. Then \(2\le b\le c\le x\).
+Indeed \(b\le1\) would imply \(xy\le p+3x\), impossible for
+\(y\ge x\ge n\ge9\). Two distinct translates giving intersections
+of sizes \(c\) and at least \(b\) in \(Y\) share at most \(x-s\)
+points. Hence \(s+b+c\le x+y\).
+
+Define the cumulative counts
+\[
+ G_i=|\{u:g(u)\le i\}|,\qquad
+ T_i^Z=|\{u\ne0:\lambda_Z(u)\le i\}|\quad(Z=X,Y).
+\]
+If \(Q_i=\{u:\min(\lambda_X(u),\lambda_Y(u))\le i\}\), then
+\(B+Q_i\subseteq H_{i+1}\). For \(i\ge s\), \(Q_i\) contains zero
+and two opposite nonzero elements. Applying \eqref{eq:growth}, and
+using \(n+k+2+q\le p\), gives \(G_1\ge n,\ G_{s+1}\ge n+k+2\).
+Cauchy--Davenport and then \eqref{eq:growth} yield
+\[
+ \begin{aligned}
+ G_{i+1}&\ge n+T_i^Z &&(i+1<c),\\
+ G_{i+1}&\ge n+T_i^Z+k &&(s\le i,\ i+1<b).
+ \end{aligned}
+\]
+In the second line at least \(q+1\) shifts are excluded, so the cap
+cannot apply. Also \(G_b\ge p-q,\ G_{b-1}\le p-q-1,\ G_{c-1}\le p-1\).
+
+Separate the \(n\) rows, then \(k+2\) further shifts with \(g\le s+1\).
+At most \(q\) of the remaining values exceed \(b\). We obtain
+\begin{equation}\label{eq:mass}
+ xy\le n+(k+2)(s+1)+qc+(p-n-k-2-q)b .
+\end{equation}
+The comparison \eqref{eq:bonus} with the same small intersections gives
+\begin{equation}\label{eq:price}
+ \begin{aligned}
+ P(s,b,c)&=k(b-1-s)_+(x-s+c-b)\\
+         &\quad+x+4c+(x-n)c+(y-x)(x-c)\le nx .
+ \end{aligned}
+\end{equation}
+
+To test all \(s\le U\) at once, use \(s=U,\ c=x\) on the right of
+\eqref{eq:mass} to give a lower bound \(b_0\ge2\) on \(b\).
+Then use \(s=U,\ b=c\) there to give \(c_0\ge b_0\) as a lower bound
+on \(c\). Round up in both divisions. We have
+\(P(U,b_0,c)\le P(s,b,c)\) by the monotonicity of the weight difference.
+For fixed \(U,b_0\) the expression is affine in \(c\).
+If \(c_0>x\), or if it exceeds \(nx\) at both ends of \([c_0,x]\),
+the whole range \(s\le U\) is impossible. In the other direction,
+using \(c\ge b\) and \((y-x)(x-c)\ge0\) in \eqref{eq:price} gives
+\[
+ b\le b_1=\min\left(x,\left\lfloor
+ \frac{(n-1)x+k(1+s)(x-s)}{k(x-s)+4+x-n}\right\rfloor\right).
+\]
+
+\subsection{Refining the loss bound with two hits}\label{sec:refine}
+Suppose \(\ell\le r=\lambda_B(d_0)\le h<n\), and let
+\(u=\lambda_X(d_0)>h\). The set \(X'=X\cup(X+d_0)\) has size \(x+u\).
+In \(B\cap(B-d_0)\) we may select \(m'=n-h\) shifts with at most two
+hits each. At least \(n+\ell\) shifts in \(B\cup(B-d_0)\) have at
+most \(u+1\) hits each, including those just selected.
+
+Put \(a=\min(x+u,y),\ a'=\max(x+u,y),\ v=h+\ell\) and let \(w\)
+be the largest intersection of a translate of \(X'\) with \(Y\).
+We have \(c\le w\le a\). Averaging and the two-hit estimate of
+Section~\ref{sec:twohits} give
+\[
+ \begin{aligned}
+ aa'&\le2m'+v(u+1)+(p-m'-v)w,\\
+ 2a+(a+a'+m'-p)w(a+2)+2(a'-a)(a-w)&\le5aw+2m'(w+a).
+ \end{aligned}
+\]
+The first line bounds \(w\) from below. The second is affine in \(w\),
+so it suffices to try both endpoints. By \eqref{eq:loss} we need only
+try \(u=h+1,\ldots,h+6\). If all fail, \(u\le h\).
+Run the same argument for \((Y,-B,X)\) and take the smaller of the
+two upper bounds for \(s\). When \(h\le10,\ h<n\), the scan first
+uses the bound without the value of \(c\). For \(h\le4\) it also
+uses \(w\ge c\) for individual candidates.
+
+\subsection{Centered second and third moments}\label{sec:cubic}
+For a set \(Z\) of size \(z\) let \(U_Z=z(p-z)\) and
+\(f_Z(a)=p\,1_Z(a)-z\). For two sets define
+\[
+ \begin{aligned}
+ D_{ZW}(u)&=p|(Z+u)\cap W|-|Z||W|,\\
+ V_{ZW}&=\sum_uD_{ZW}(u)^2,\qquad C_{ZW}=\sum_uD_{ZW}(u)^3 .
+ \end{aligned}
+\]
+Then \(D_{ZZ}(u)=U_Z-p\lambda_Z(u)\) and \(\sum_uD_{ZW}(u)=0\).
+Centering the energy identity in Section~\ref{sec:moment} gives
+\(V_{XY}=\sum_uD_{XX}(u)D_{YY}(u)\). Expanding a sum of squares gives
+for all integers \(i,j\)
+\begin{equation}\label{eq:variance}
+ 2ijV_{XY}\le i^2V_{XX}+j^2V_{YY}.
+\end{equation}
+
+For the third moment we use a two-function form of the triple
+correlation count related to Lev and Shkredov~\cite{ls}.
+Put \(L_Z(u,v)=\sum_a f_Z(a)f_Z(a+u)f_Z(a+v)\).
+Cube the identity \(\sum_a f_X(a)f_Y(a+d_0)=pD_{XY}(d_0)\)
+and sum over \(d_0\). Parameterize the three indices by the first
+index and the differences \(u,v\) from it. This gives
+\[
+ p^3C_{XY}=\sum_{u,v}L_X(u,v)L_Y(u,v).
+\]
+In particular \(i^2C_{XX}+2ijC_{XY}+j^2C_{YY}\ge0\).
+We strengthen this by retaining the three lines \(u=0,\ v=0,\ u=v\)
+in the sum of squares of \(iL_X+jL_Y\). They contribute equally,
+with the origin counted three times. From
+\(f_Z^2=(p-2z)f_Z+U_Z\) and \(\sum_a f_Z(a)=0\) we have
+\(L_Z(0,d_0)=p(p-2z)D_{ZZ}(d_0)\).
+Setting \(\alpha=i(p-2x)\) and \(\beta=j(p-2y)\) gives
+\begin{equation}\label{eq:axis}
+ \begin{aligned}
+ 3(\alpha^2V_{XX}+2\alpha\beta V_{XY}+\beta^2V_{YY})
+ &\le p(i^2C_{XX}+2ijC_{XY}+j^2C_{YY})\\
+ &\quad+2(\alpha U_X+\beta U_Y)^2 .
+ \end{aligned}
+\end{equation}
+Thus the second and third moments constrain the three separate
+distributions without requiring the correspondence between shifts.
+
+\subsection{Eliminating a loss level}\label{sec:cubecap}
+With \(s\) fixed, take \(b_1\) from Section~\ref{sec:peaks}. Put
+\(w=pb_1-xy,\ H=px-xy,\ L=p-xy\), and suppose \(L\le0\le w\).
+Writing \(D'=D_{XY}\), we have \(D'\le H\) everywhere, \(D'\le L\)
+on \(B\), and \(D'>w\) at at most \(q\) positions. Consequently
+\[
+ C_{XY}+n(w-L)L^2\le wV_{XY}+q(H-w)H^2 .
+\]
+Indeed sum \(D'^3+(w-D')D'^2=wD'^2\). The second term is at least
+\((w-L)L^2\) on \(B\), and each negative contribution is at least
+\(-(H-w)H^2\).
+
+For \(Z=X,Y\) put \(M_Z=U_Z-ps\) and
+\(d_Z=-\lceil(M_Z+w)/2\rceil\).
+Then \(D_{ZZ}\le M_Z\) off zero, and \(D_{ZZ}(0)=U_Z\).
+Sum \((M_Z-D_{ZZ})(D_{ZZ}-d_Z)^2\), separating the term at zero.
+Since \(D_{ZZ}\) has sum zero and \(M_Z+2d_Z\le-w\), this gives
+\[
+ C_{ZZ}\le-wV_{ZZ}+pF_Z,\qquad
+ F_Z=M_Zd_Z^2+s(U_Z-d_Z)^2 .
+\]
+Combine this with \(C_{XX}+2C_{XY}+C_{YY}\ge0\) and
+\(2V_{XY}\le V_{XX}+V_{YY}\) to get
+\[
+ 2n(w-L)L^2\le p(F_X+F_Y)+2q(H-w)H^2 .
+\]
+This necessary condition is used for \(k\ge3\).
+
+\subsection{Linear inequalities for the loss layers}\label{sec:layerslinear}
+For \(Z=X\) or \(Y\), write \(a=|Z|\), \(T_i=T_i^Z\).
+For \(0\le j\le i\le a\), subadditivity of \(\lambda_Z\) and
+Cauchy--Davenport give
+\[
+ T_{i+j}\ge\min(p-1,T_i+T_j).
+\]
+Since the self-intersections off zero sum to \(a(a-1)\),
+\[
+ (a-i)(T_i-T_j)+(a-j)T_j\le a(a-1).
+\]
+Choose integers \(0\le d',e\le w\) such that
+\[
+ d'a(a-1)\le w(p-1)(a-i),\qquad
+ (d'+e)a(a-1)\le w(p-1)(a-j).
+\]
+Then
+\begin{equation}\label{eq:linear}
+ d'T_i+eT_j\le wT_{i+j}.
+\end{equation}
+When the minimum above is \(T_i+T_j\) this is immediate.
+Otherwise write the left side as \(d'(T_i-T_j)+(d'+e)T_j\) and
+apply the self-intersection bound.

@@ -1,0 +1,164 @@
+\section{Reducing the prime to 251}\label{sec:prime}
+
+The remaining task is to bound the other side \(y\), or equivalently
+the prime \(p=x+y+n-4\). For a large prime almost all of a translated
+row must lie in the complement \(D\) of \(Y\). Counting these large
+intersections gives an inequality complementary to \eqref{eq:bonus}.
+
+\subsection{Minimality in the number of rows}\label{sec:tight}
+For a fixed prime admitting an obstruction, choose one with as few
+rows as possible. In either orientation, if the hit condition still
+holds with \(X\) enlarged to \(U\) and \(B\) replaced by \(V\) with
+\(0<|V|<n\), then
+\[
+ |U|+|V|<x+n .
+\]
+Indeed, otherwise we could take \(x+n-|V|\) columns in \(U\) and
+reverse the duality if needed. This would give an obstruction with
+fewer rows. The size condition is preserved since either the original
+column set is unchanged, or its size increases by exactly the reduction
+in the row count.
+
+Let \(B_1=\{b\in B:g(b)=1\}\). Every \(a\notin X\) satisfies
+\(a+b\in Y\) for at least two \(b\in B_1\). Otherwise deleting one row
+and inserting \(a\) is allowed. Also put \(X_0=X\setminus(Y-B)\).
+For \(0<\lambda_B(u)<n\) we have
+\[
+ |(X_0+u)\setminus X|<\lambda_B(u).
+\]
+Indeed, keep only rows for which \(b,b+u\in B\). The additional
+columns \(X_0+u\) give no new hits there. These consequences explain
+the extra constraints available at a minimal example. The prime
+bound below will hold for every obstruction.
+
+\subsection{The complementary moment}\label{sec:dense}
+Put \(w(v)=|(D+v)\cap X|\). For \(v\in-B\), \(w(v)\ge x-1\).
+More generally take a lower bound \(x-h\) with \(0\le h\le x\) and
+\(\ell=d+h-x\ge0\). In this subsection use the weights
+\[
+ F(w)=w(w+\ell),\qquad W(u)=(r_X(u)-h)_+r_D(u).
+\]
+For \(v\in-B\) we have \(W(u)\le F(w(v+u))\). The drop in \(w\)
+is bounded separately by \(\lambda_X(u)\) and by \(\lambda_D(u)\).
+
+For \(U_j=\{u\ne0:W(u)>j\}\), \(j\ge0\), we have
+\(|U_j|(h+1)\le x(x-1)\) by summing \(r_X\) off zero. Suppose
+\[
+ x(x-1)<(p+1-n-k-q)(h+1),\qquad
+ |B+V|\ge\min(p-q,n+|V|+k-1)\quad (|V|\ge3).
+\]
+Then \(|U_j|\le p-n-k-q\). If \(U_j\ne\varnothing\), it has at least
+two points by symmetry. Applying the growth estimate to \(-B\) and
+\(U_j\cup\{0\}\) gives at least \(n+|U_j|+k\) points in the sumset.
+If at least \(k\) shifts off \(-B\) have \(w\ge a\), even an empty
+\(U_j\) earns \(k\) extra positions for \(j<F(a)\).
+Summing these inequalities and using
+\(\sum w^2=\sum r_Xr_D\), with the term at zero kept separately, gives
+\[
+ dh+kF(a)+n(x-h)d\le dx+d^2h+\ell dx .
+\]
+For a direction \(u\) with \(\lambda_X(u)\le s\le x-1\) and
+\(\lambda_B(u)\ge k\), the new positions of \(-B+u\) give \(a=x-1-s\).
+With \(h=1\) the result simplifies to
+\begin{equation}\label{eq:dense}
+ k(x-1-s)(d-s)\le d(2n-x-5).
+\end{equation}
+
+\subsection{Using two hits per row}\label{sec:twohits}
+Return to the general setting of Lemma~\ref{lem:many} with hit bound
+\(h\), largest intersection \(c>h\), and \(z=x+y+n-p\).
+Keeping the term measuring the size difference gives
+\[
+ hx+zc(x+h)+h(y-x)(x-c)\le(2h+1)xc+nh(c+x).
+\]
+For \(h=2\) and \(y+1\ge x+n\), use
+\((n-1)(x-c)\le(y-x)(x-c)\) to obtain
+\(z(x+2)+2\le5x+4n\).
+For a step \(u\) write \(r_0=\lambda_B(u)<n,\ s=\lambda_X(u)\).
+As in \eqref{eq:loss}, use \(X\cup(X+u)\) and \(B\cap(B-u)\), of
+sizes \(x+s\) and \(n-r_0\). For \(p\ge4x+1\) the estimate
+\(s\le r_0+6\) ensures the required room. If \(s\ge r_0\), the
+maximum intersection is greater than two by averaging.
+The preceding bound gives
+\begin{equation}\label{eq:twohits}
+ (4+s-r_0)(x+s+2)+2+4r_0\le5(x+s)+4n.
+\end{equation}
+For \(s<r_0\) this follows directly from \(r_0<n\) and \(x\ge9\).
+
+\begin{lemma}\label{lem:prime}
+If \(p\ge81\), an obstruction requires \(2(p-n-4)\le x(x-1)\).
+\end{lemma}
+\begin{proof}
+Suppose the reverse strict inequality holds. If all nonzero directions
+have \(\lambda_B\ge4\), take \((q,k)=(1,3)\) in the complementary
+moment argument, with \(2s\le x\) by Section~\ref{sec:half}.
+Equation~\eqref{eq:dense} gives
+\[
+ 2d(x+4)+8d(x-n)\le3x(x-2).
+\]
+The left side is at least \(2(2x-4)(x+4)\), which is too large.
+
+Otherwise choose a direction with \(2\le r_0\le3\). Then \(s\le9\)
+and we may use \((q,k)=(3,2)\) by Proposition~\ref{prop:strong}.
+Equation~\eqref{eq:dense} first gives \(x\le20\) (immediate if
+\(x\le10\)). Hence \(p\ge4x+1\). Alternating \eqref{eq:twohits}
+and \eqref{eq:dense}, with \(n\le x\), yields \(s\le7,\ x\le14,\ s\le5\)
+and \(x=9\). Now \(n=9\), and the half-overlap direction gives \(s\le4\).
+Equation~\eqref{eq:dense} would require \(80\le56\).
+\end{proof}
+
+\subsection{An affine test for the remaining range}\label{sec:affine}
+\begin{proposition}\label{prop:prime}
+Every obstruction has \(p\le251\).
+\end{proposition}
+\begin{proof}
+Suppose \(p\ge257\). Lemma~\ref{lem:prime} and Proposition~\ref{prop:96}
+give \(22\le x\le96\). Choose \(m'\) with \(n\le m'\le x\).
+Put \(y_0=\max(x,261-x-m')\), so \(y\ge y_0\), and let
+\[
+ b=1+\left\lfloor\frac{xy_0-m'-3x-1}{x+y_0-7}\right\rfloor .
+\]
+At least four shifts have \(g\ge b\). Otherwise we would have
+\(xy\le n+3x+(x+y-7)(b-1)\), impossible already at \(y=y_0\),
+and \(b\le x\).
+
+In the notation of Section~\ref{sec:bonus}, set
+\(Q_s(c)=(b-1-s)_+(x-s+c-b)\). This is precisely
+\((F(1+s)-F(b))_+\) when \(1+s\le b\), and contributes zero otherwise.
+An obstruction must satisfy
+\[
+ kQ_s(c)+Q_t(c)+x+4c+(x-m')c+(y_0-x)(x-c)\le m'x .
+\]
+The argument for a second threshold in Proposition~\ref{prop:96} is
+used only in the second row below. Elsewhere \(t=x\), so \(Q_t=0\).
+Write \(H=\lfloor x/2\rfloor\), and take \(r=\min_{u\ne0}\lambda_B(u)\).
+\begin{center}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Conditions & \(m'\) & \(s\) & \(k\) & \(t\)\\
+\midrule
+\(r\le3,\ n\le64\) & \(\min(x,64)\) & \(7\) if \(x\le64\), else \(9\) & 2 & \(x\)\\
+\(r\le3,\ n\ge65\) & \(x\) & 9 & 2 & 12\\
+\(r=4\) & \(x\) & 10 & 3 & \(x\)\\
+\(5\le r\le9\) & \(x\) & \(\min(H,15)\) & 4 & \(x\)\\
+\(10\le r\le12\) & \(x\) & \(\min(H,18)\) & 5 & \(x\)\\
+\(13\le r\le18\) & \(x\) & \(\min(H,24)\) & 8 & \(x\)\\
+\(19\le r\le23\) & \(x\) & \(\min(H,29)\) & 14 & \(x\)\\
+\(24\le r\) & \(x\) & \(\min(H,35)\) & 19 & \(x\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row and \(x\le64\), \eqref{eq:twohits} gives \(s\le7\).
+For the second, the loss in \(B\) after two steps is at most 6, so
+the loss in \(X\) is at most 12 by \eqref{eq:loss}.
+In the last row, when \(x\ge70\), use \(r\le29\) from
+Section~\ref{sec:29}. Otherwise \(H\) suffices. The growth estimates
+come from Proposition~\ref{prop:strong} and Section~\ref{sec:peel}.
+
+For each \(x=22,\ldots,96\) and applicable row, substitute \(c=b\)
+and \(c=x\). The displayed inequality fails at both ends, a finite
+integer calculation checked by \leanfile[35]{Numeric}{all\_trials}.
+The left side is affine on \([b,x]\), so it fails throughout that
+interval, as formalized in \leanfile[36]{Score}{charge\_endpoints}.
+This excludes \(p\ge257\). The largest smaller prime is 251.
+\end{proof}

@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=20mm,footskip=9mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{amsmath,unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{fancyhdr,lastpage,xcolor,ragged2e,needspace}
+\definecolor{link}{HTML}{235B58}
+\definecolor{ash}{gray}{0.36}
+\usepackage[unicode,colorlinks=true,linkcolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdfauthor={Tuna Yucel},pdftitle={Mathematics and Physics Research Catalog},
+  pdfsubject={Manuscripts, formal proofs and supporting experiments},pdfcreator={Tuna Yucel - tunayucel.com}}
+\newcommand{\repo}{https://github.com/TNYCL/math}
+\newcommand{\rooturl}{\repo/blob/main}
+\newcommand{\preprint}{\rooturl/preprints/Function-restricted-sumsets-in-prime-fields-December-13-2026}
+\newcommand{\online}[2]{\href{\rooturl/#1}{#2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{ash}1 research family\enspace\textperiodcentered\enspace1 manuscript}
+\fancyfoot[R]{\footnotesize\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\linebreakrule}{\par\vspace{8pt}\hrule height .35pt\vspace{8pt}}
+\newcommand{\itemheading}[1]{\par\Needspace{4\baselineskip}\vspace{10pt}{\bfseries #1}\par\nobreak\vspace{2pt}}
+\newcommand{\resource}[2]{\par\noindent #1\hfill #2\par\vspace{4pt}}
+\begin{document}
+{\small\scshape Mathematics and Physics\hfill\href{https://tnycl.com}{tnycl.com}\par}
+\vspace{7pt}
+{\LARGE\bfseries Research Catalog\par}
+\vspace{5pt}
+{\small Tuna Yucel - \href{https://tunayucel.com}{tunayucel.com}\hfill December 13, 2026\par}
+\vspace{9pt}
+{\small This catalog groups manuscripts by subject and result. Each family has a stable number.
+The \online{CONTENTS.md}{manuscript map} links the statements, source files and verification records.
+The \online{history.md}{release history} identifies earlier editions.\par}
+\linebreakrule
+\pdfbookmark[1]{Contents}{catalog}
+{\large\bfseries Contents\par}\vspace{5pt}
+\resource{\hyperlink{combinatorics}{Additive combinatorics}}{Family 001\hspace{1.5em}\pageref*{subject}}
+\linebreakrule
+\hypertarget{combinatorics}{}\label{subject}
+\pdfbookmark[1]{Additive combinatorics}{subjecttoc}
+{\Large\bfseries Additive combinatorics\par}
+\vspace{8pt}
+{\color{ash}\bfseries 001.}\enspace{\bfseries Restricted sumsets in prime fields.}
+Write the sums of two sets in an addition table modulo a prime.
+Cross out one cell in each row, allowing repeated choices of column.
+How many different residues must still occur?
+\par\vspace{8pt}
+{\large\href{\preprint/paper.pdf}{Function-restricted sumsets in prime fields}\par}
+{\small\color{ash}Tuna Yucel\enspace\textperiodcentered\enspace December 13, 2026\enspace\textperiodcentered\enspace Research preprint\par}
+\itemheading{Main result}
+For a table with \(m\) columns and \(n\) rows, where \(1\le n\le m\) and \(m+2n\le p\),
+at least \(m+n-3\) distinct sums remain. The minimum is attained for all admissible sizes
+with \(n\ge2\). A single row leaves \(m-1\) sums. This resolves the nonempty-set formulation
+of \href{https://arxiv.org/pdf/2503.09121v3\#page=4}{Ouyang's Conjecture 1.13}.
+\itemheading{Sharpness and method}
+Lev's construction shows that every fixed coefficient below two fails for all sufficiently
+large primes. In the positive direction, bounds on intersections of translated sets force
+a hypothetical violation into the range \(29\le p\le251\).
+The Lean development checks 4,355 integer certificates and proves coverage of the remaining cases.
+\itemheading{Supporting material}
+\resource{\href{\preprint/paper.pdf}{Manuscript}\enspace\textperiodcentered\enspace
+  \href{\preprint/README.md}{Citation and source instructions}}{Preprint}
+\resource{\online{reasoning_traces/function-restricted-sumsets.pdf}{Worked examples}\enspace\textperiodcentered\enspace
+  \href{\preprint/table.html}{Interactive table}}{Exposition}
+\resource{\online{lean/docs/001.md}{Theorem map}\enspace\textperiodcentered\enspace
+  \online{lean/README.md}{Verification instructions}}{Lean 4}
+\linebreakrule
+{\small\color{ash}The formal statements have been checked by machine. The manuscript is open for independent review.
+The collection records work developed with OpenAI Codex.\par}
+\end{document}

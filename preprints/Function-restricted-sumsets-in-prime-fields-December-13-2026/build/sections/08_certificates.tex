@@ -1,0 +1,152 @@
+\section{Certificates and coverage}\label{sec:certificates}
+
+\subsection{What a certificate proves}\label{sec:cert}
+Fix \(p,n,x,y,q,k\). A \emph{window} is a box of integer parameters
+\[
+ s_0\le s\le s_1,\qquad b_0\le b\le b_1,\qquad c_0\le c\le c_1 .
+\]
+Here subscripts denote the endpoints of this box. Use the cumulative
+bounds of Section~\ref{sec:peaks}, equations
+\eqref{eq:variance}, \eqref{eq:axis}, \eqref{eq:linear}, and
+\(\sum g=xy,\ \sum_{u\ne0}\lambda_Z(u)=U_Z\).
+Write inequalities with the smaller side on the left. Give each
+inequality a nonnegative integer multiplier. Equalities may receive
+multipliers of either sign. For instance, if \(i+1<c_0\), then
+\(T_i^Z-G_{i+1}\le-n\). If \(s_1\le i\) and \(i+1<b_0\), the
+right side improves to \(-n-k\).
+
+Collecting the terms of the resulting linear combination yields
+\[
+ \sum_uP(g(u))+
+ \sum_{u\ne0}\bigl(Q(\lambda_X(u))+R(\lambda_Y(u))\bigr)\le K .
+\]
+Here \(P,Q,R\) are integer polynomials of degree at most three plus
+weighted threshold indicators. The constant \(K\) collects the right
+sides, including known contributions at zero. A final optional term is
+\(\eta\ge0\) times the energy identity from Section~\ref{sec:moment},
+\[
+ \sum_ug(u)^2-\sum_{u\ne0}(x-\lambda_X(u))(y-\lambda_Y(u))=xy .
+\]
+Put \(a_Z=\min(|Z|,p-|Z|)\). A loss counts points entering the
+complement, so it cannot exceed \(a_Z\). Check the following bounds
+pointwise over the indicated finite integer intervals.
+\[
+ \begin{aligned}
+ P(t)+\eta t^2&\ge L_G &&(0\le t\le c_1),\\
+ Q(i)+R(j)-\eta(x-i)(y-j)&\ge L_X+L_Y
+   &&(s_0\le i\le a_X,\ s_0\le j\le a_Y).
+ \end{aligned}
+\]
+There are \(p\) terms of the first kind and \(p-1\) of the second.
+The entire window is therefore impossible if
+\begin{equation}\label{eq:certificate}
+ pL_G+(p-1)(L_X+L_Y)>K+\eta xy .
+\end{equation}
+For \(\eta=0\) we may minimize the two loss functions independently.
+Only 36 certificates use \(\eta>0\) and require a joint check.
+
+The search for multipliers allows real-valued frequencies. After
+scaling and rounding, every inequality and \eqref{eq:certificate} are
+checked afresh in integer arithmetic. No solver tolerance or reported
+optimization status is a premise of the proof.
+The formal justification proceeds through \leanfile[99]{Rules}{Rule.valid},
+\leanfile[153]{Rules}{combine\_valid} and
+\leanfile[103]{Certificate}{Certificate.excludes}.
+For speed, up to 128 positions are encoded in radix \(2^{224}\).
+The proof of \leanfile[111]{Packed}{Packed.check\_valid} checks the size
+bounds that prevent interference between digits. A separate
+\href{\library/verification/check_tables.py}{Python implementation}
+evaluates the entries individually.
+
+\subsection{A worked certificate at \texorpdfstring{\(p=31\)}{p = 31}}\label{sec:worked}
+Take \(n=x=10,\ y=15,\ q=1,\ k=3\), and the window
+\(s=5,\ 7\le b\le9,\ 7\le c\le10\).
+The six inequalities below use a set of multipliers chosen for ease
+of reading, checked separately in
+\href{\library/verification/Worked.lean}{\texttt{Worked.lean}}.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Inequality & Multiplier\\
+\midrule
+\(-G_1\le-10\) & \(42\cdot10^8\)\\
+\(-G_9\le-30\) & \(7\cdot10^8\)\\
+\(T_5^X-G_6\le-13\) & \(3\cdot10^8\)\\
+\(T_5^Y-G_6\le-13\) & \(3\cdot10^8\)\\
+\eqref{eq:variance} with \((i,j)=(4,3)\) & \(4900\)\\
+\eqref{eq:axis} with \((i,j)=(4,3)\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Move the zero-shift self-intersections in the last two lines to the
+right. For the three first moments take multipliers
+\(-28\cdot10^7,\ 4\cdot10^7,\ 0\), respectively, and use \(\eta=0\).
+To make the calculation reproducible by hand, write \([E]\) for the
+indicator of \(E\), \(D_t=31t-150,\ A_i=210-31i,\ B_j=240-31j\).
+Collecting the six rows gives
+\[
+ \begin{aligned}
+ P(t)={}&(118392-744D_t)D_t^2-28\cdot10^7 t\\
+        &-10^8\bigl(42[t\le1]+7[t\le9]+6[t\le6]\bigr),\\
+ Q(i)={}&(-72592-496A_i)A_i^2+4\cdot10^7i+3\cdot10^8[i\le5],\\
+ R(j)={}&(-44073-279B_j)B_j^2+3\cdot10^8[j\le5].
+ \end{aligned}
+\]
+The three minima can now be found in 28 evaluations.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Function & Integer interval & Minimizer & Minimum\\
+\midrule
+\(P\) & \([0,10]\) & 6 & \(-2\,861\,276\,032\)\\
+\(Q\) & \([5,10]\) & 10 & \(170\,080\,000\)\\
+\(R\) & \([5,15]\) & 5 & \(-189\,768\,300\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined right side is \(K=-90\,011\,332\,800\). Thus
+\[
+ 31L_G+30(L_X+L_Y)-K=721\,126\,808>0 .
+\]
+This single contradiction rules out every triple in the window.
+
+\subsection{Coverage and conclusion}\label{sec:coverage}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For each size triple of Section~\ref{sec:parameters}, test every band
+that could contain \(r\). Start at \(U=\min(\lfloor x/2\rfloor,h+6)\)
+and apply the endpoint test of Section~\ref{sec:peaks}. Where applicable
+Section~\ref{sec:refine} reduces \(U\). Test the loss values
+\(s=U,U-1,\ldots,1\). An endpoint contradiction excludes the current
+and all smaller values of \(s\). A contradiction from the cubic bound
+of Section~\ref{sec:cubecap} excludes only the current value.
+
+For each remaining \(s\), enumerate \(c,b\) in the closed ranges
+given by \eqref{eq:mass}, \eqref{eq:price}, \(2\le b\le c\le x\),
+\(b\le b_1\), and \(s+b+c\le x+y\). Check that every surviving triple
+lies in a certified window with exactly the same sizes and \(q,k\).
+The counts below include a triple once for each group in which it occurs.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Primes & 45\\
+Size triples \((p,n,x)\) & 41,415\\
+Size triples paired with loss bands & 413,315\\
+Groups passing the initial endpoint test & 14,564\\
+Groups with at least one final candidate & 1,494\\
+Candidate triples \((s,b,c)\) counted within groups & 35,412\\
+Integer certificates & 4,355\\
+Inequality multipliers & 197,122\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The link from a genuine obstruction to the enumeration is proved by
+\leanfile[105]{WindowScan}{Profile.clear\_group}, \leanfile[33]{Coverage}{clear\_size}
+and \leanfile[63]{Coverage}{clear\_prime}. The declarations
+\leanfile[20]{Conclusion}{candidate\_complete} and \leanfile[14]{Main}{finite\_part}
+verify the list of primes and the elimination of every member.
+By Proposition~\ref{prop:prime} there are no other primes to check.
+Thus no obstruction exists, and Lemma~\ref{lem:avoid} gives the theorem.
+\end{proof}

@@ -1,0 +1,194 @@
+\section{Loss bounds and an absolute reduction}\label{sec:absolute}
+
+\subsection{More than one hit per row}
+We temporarily relax the hit constraint. This allows us to compare the
+losses of different sets in a common direction.
+
+\begin{lemma}\label{lem:many}
+Let \(1\le n=|B|\le\min(x,y)\), and suppose that
+\(|(X+b)\cap Y|\le r\) for all \(b\in B\), where \(r\ge1\) is an integer.
+Then \(x+y+n\le p+5r\).
+\end{lemma}
+\begin{proof}
+We may assume \(x\le y\) by reversing the two sides and negating the
+shifts. Suppose \(\sigma=x+y+n-p>5r\).
+The inequalities \(xy\le nr+(p-n)c\) and \(n\le x\le y\) imply \(2c>x\).
+Indeed \(2c\le x\) would give \(x(y-x+\sigma)\le2nr\).
+Also \(2x\ge\sigma>5r\), so \(c>r\).
+
+Repeat the threshold comparison of Proposition~\ref{prop:linear} with
+\[
+ F(z)=(c-z)(x+r-z),\quad
+ W(u)=(c-r-\lambda_Y(u))_+r_X(u),\quad L=y+r-c .
+\]
+We have \(F(g(b))\ge(c-r)x\) on \(B\). Cancellation of the second moment
+now gives
+\[
+ \sigma c(x+r)+r(y-x)(x-c)+rx
+ \le (2r+1)cx+nr(c+x).
+\]
+Since \(nr(c+x)\le3rxc\), the right side is at most
+\((5r+1)cx\), a contradiction.
+\end{proof}
+
+Return to an obstruction. For a step \(u\in B-B\), take
+\(U=X\cup(X+u)\) and \(C=\{b\in B:b+u\in B\}\).
+Then \(|C|=n-\lambda_B(u)>0\) and \(|(U+b)\cap Y|\le2\) on \(C\).
+Applying Lemma~\ref{lem:many} with \(r=2\) and using \(x+y+n=p+4\)
+gives, also by duality,
+\begin{equation*}
+ \lambda_X(u)\le\lambda_B(u)+6,\qquad
+ \lambda_Y(u)\le\lambda_B(u)+6 .
+ \tag{A}\label{eq:loss}
+\end{equation*}
+
+\subsection{From a small sumset to a direction}\label{sec:partner}
+\begin{lemma}\label{lem:partner}
+Let \(t\ge0\) be an integer. If \(|Q|\ge2\) and
+\(|B+Q|\le\min(p-2,n+|Q|+t)\), then
+\(\lambda_B(u)\le2t+3\) for some nonzero \(u\).
+\end{lemma}
+\begin{proof}
+Choose a smallest such \(Q\) and put \(U=B+Q\), \(q=|Q|\).
+The set \(-U^c\) also qualifies, since \(B-U^c\) is disjoint from
+\(-Q\). Hence \(|U|+q\le p\). For \(v\in Q\), let
+\(Z=(U+Q)\setminus(U+v)\), so \(|Z|\ge q-1\).
+For \(z\in Z\) the transform \(C_z\) from Proposition~\ref{prop:strong}
+now consists only of \(v\). Another element would give a smaller
+qualifying set. Thus
+\[
+ Z-(Q\setminus\{v\})\subseteq U\setminus(B+v).
+\]
+The left side has at least \(|Z|+q-2\) elements, the right at most
+\(q+t\). It follows that \(q\le t+3\). The difference \(u\) of two
+distinct elements of \(Q\) satisfies
+\(n+\lambda_B(u)\le n+q+t\), as required.
+\end{proof}
+
+\subsection{A subset with two placements}\label{sec:common}
+Assume for now that \(x\ge4096\). By the Ruzsa triangle inequality,
+\(n|X-X|\le|X+B|^2\). We have \(|X+B|\le x+2n-4\), since at most one
+cell per row lies outside \(D\). As \(n\le x\le3n\), it follows that
+\(|X-X|\le9x\).
+
+Choose \(z\) attaining \(g(z)=c\), and put \(Z=X\cap(Y-z)\).
+There are \(c(c-1)\ge x^2/4\) ordered pairs of distinct points in \(Z\).
+For some \(u\ne0\), the set \(C=Z\cap(Z-u)\) thus has size
+\(m'\ge x/36\). Both \(X\) and \(Y\) contain at least two distinct
+translates of \(C\).
+
+Let \(U_i=\{v:|(C+v)\cap X|\ge i\}\) and
+\(V_j=\{w:|(C+w)\cap Y|\ge j\}\). For \(2\le i\le m'\) and \(j=m'+2-i\),
+\[
+ (B+U_i)\cap V_j=\varnothing .
+\]
+Otherwise for some \(b\in B,\ v\in U_i\) at least two elements
+\(a\in C\) would satisfy both \(a+v\in X\) and \(a+v+b\in Y\).
+
+Suppose every nonzero shift of \(B\) had loss at least 746.
+Both level sets contain at least two points. Lemma~\ref{lem:partner}
+with \(t=371\) gives \(n+372+|U_i|+|V_j|\le p\).
+Summing, using \(\sum_{i=2}^{m'}|U_i|=m'x-|X-C|\) and the corresponding
+identity for \(Y\), gives
+\[
+ 376(m'-1)\le |X-C|+|Y-C|-x-y\le9x+p-x-y\le10x.
+\]
+This contradicts \(m'\ge x/36\) and \(x\ge4096\). There is therefore
+a nonzero shift of \(B\) with loss at most 745.
+
+\subsection{The gain in the moment comparison}\label{sec:bonus}
+Return to \(F(z)=(c-z)(x+1-z)\) and \(W\) from
+Proposition~\ref{prop:linear}. Suppose for all \(|Q|\ge3\) that
+\[
+ |B+Q|\ge\min(p-q,n+|Q|+k-1).
+\]
+Suppose also that at least \(k\) shifts outside \(B\) have \(g\le a\),
+and at least \(q+1\) shifts have \(g\ge b>1\), where \(0\le a<b\le c\).
+Then
+\begin{equation*}
+ k(F(a)-F(b))_+ + x+4c+(x-n)c+(y-x)(x-c)\le nx .
+ \tag{B}\label{eq:bonus}
+\end{equation*}
+Indeed, at a threshold \(F(b)\le h<F(a)\), form \(U,V\) as in the proof
+of Proposition~\ref{prop:linear}. When \(U\) is empty, \(|V|\ge k\).
+Otherwise \(U\) is symmetric and \(p\) is odd, so \(Q=U\cup\{0\}\) has
+at least three elements. Since \(B+Q\subseteq B\cup V\) omits at least
+\(q+1\) positions, the growth bound gives \(|V|\ge|U|+k\).
+At other thresholds the original comparison suffices.
+
+Take \(u\ne0\) with \(k\le\lambda_B(u)\) and \(\lambda_X(u)\le s\).
+On \((B+u)\setminus B\) we have \(g\le1+s\).
+At \(z,z\pm u,\ldots,z\pm ju\), where \(g(z)=c\), we have \(g\ge c-js\).
+For \(j\ge1,\ q\le2j,\ p\ge q+1\), this gives
+\begin{equation*}
+ k(c-1-s-js)_+<n .\tag{C}\label{eq:slow}
+\end{equation*}
+Only \(c-js>1+s\) needs consideration. In that case
+\(F(1+s)-F(c-js)=(c-1-s-js)(x+(j-1)s)\), and the other terms on
+the left of \eqref{eq:bonus} are strictly positive.
+
+\subsection{An absolute bound on the smaller side}\label{sec:4096}
+Put \(r=\min_{u\ne0}\lambda_B(u)\). Assume \(x\ge4096\).
+Section~\ref{sec:common} gives \(r\le745\), and \(r\ge2\) by
+Section~\ref{sec:order}. A minimizing step belongs to \(B-B\).
+We use \eqref{eq:loss} and \eqref{eq:slow} as follows.
+\begin{itemize}
+\item For \(16\le r\le745\), Lemma~\ref{lem:partner} allows
+\(k=8,q=1\). With \(s=751,j=1\), we get \(8(c-1503)_+<n\),
+contrary to \(2c\ge x+2\) and \(n\le x\).
+\item For \(6\le r\le15\), take \(k=3,q=1,s=21,j=1\).
+Now \(3(c-43)_+<n\) gives the same contradiction.
+\item For \(2\le r\le5\), Proposition~\ref{prop:strong} allows
+\(k=2,q=3\). With \(s=11,j=2\) this gives \(2c\le n+68\).
+Translating \(B\) by \(0,\pm u,\ldots,\pm iu\) for \(i\le160\)
+produces at least \(n+2i\) points with \(g\le1+11i\).
+Using these nested bounds in \(\sum g=xy\) yields
+\[
+ xy+(n+320)c\le pc+n+320+11\cdot160\cdot161.
+\]
+Substitution of \(2c\le x+68\), \(y\ge x\ge4096\) and
+\(p=x+y+n-4\) gives a contradiction.
+\end{itemize}
+We have proved \(9\le n\le x<4096\).
+
+\subsection{A first finite reduction}\label{sec:simul}
+Fix \(x_0\in X\) and \(b_0\in B\). For each multiplier \(u\in\Fp\),
+record the quarters of \([0,p)\) occupied by the least representatives
+of \(u(X-x_0)\) and \(u(B-b_0)\), in a fixed order. Omitting the two
+fixed zeros leaves at most \(4^{x+n-2}\) records.
+If \(p>4^{x+n-2}\), two distinct multipliers \(u,v\) share a record.
+
+Put \(t=\lfloor(p-1)/4\rfloor\). The representatives of
+\((a-x_0)(u-v)+t\) and \((b-b_0)(u-v)+t\) lie in \([0,2t]\).
+Their sum needs no modular reduction, since \(4t<p\). These weights
+are injective on each axis. By Section~\ref{sec:order} one deletion
+per row leaves at least \(x+n-3\) sums. Yet deleting the unique hit
+when present puts every surviving sum in \(D\), of size \(x+n-4\).
+
+This proves \(p\le4^{x+n-2}\le4^{8188}\). The rest of the argument
+replaces this finite but impractical bound by 251.
+
+\subsection{Half overlap and full intersections}\label{sec:half}
+Some \(u\ne0\) satisfies \(\lambda_X(u)\le x/2\). To see this, use
+the sets \(V_b\) from Section~\ref{sec:gaps}, put \(R=n-3\) and
+\(M=\sum_{b,b'\in B}|V_b\cap V_{b'}|\). Applying
+\(4t^2\ge4nt-n^2\) at every position gives \(4M\ge4n^2R-dn^2\).
+If every nonzero step had \(2\lambda_X\ge x+1\), then
+\[
+ 4M\le4nR+n(n-1)\bigl(4(R+1)-2x-2\bigr).
+\]
+The lower bound exceeds the upper bound by \(n((x-n)(n-2)+2)>0\).
+
+If \(g(z)\ne x\) then \(z\in D-X\). Hence \(p\ge xd+4\) forces at
+least four shifts with \(g=x\). Taking \(a=1+s,\ b=c=x,\ q\le3\)
+in \eqref{eq:bonus} gives
+\[
+ k(x-1-s)_+(x-s)_+ +5x\le x^2.
+\]
+For \(x\ge34\), the choices \((k,s)=(2,11)\) if \(r\le5\) and
+\((3,13)\) if \(6\le r\le7\) both violate this inequality. If \(r\ge8\),
+take \(k=4\) and use the half-overlap direction with \(s\le x/2\).
+The left side is at least \(x(x-2)+5x\). We conclude that
+\[
+ x\ge34\quad\Longrightarrow\quad p\le x(x+n-4)+3 .
+\]

@@ -1,0 +1,16 @@
+Lean 4.36.0 format 3.1.0
+Axioms Classical.choice, Quot.sound, propext
+Theorems including dependencies 16086
+Main results 12
+Ouyang.bound_iff
+Ouyang.coefficient_failure
+Ouyang.coefficient_iff
+Ouyang.exact_minimum
+Ouyang.lev_family
+Ouyang.lev_seventeen
+Ouyang.literal_fails
+Ouyang.ouyang_1_13
+Ouyang.ouyang_explicit
+Ouyang.ouyang_explicit_iff
+Ouyang.ouyang_function
+Ouyang.sharp_for_sizes

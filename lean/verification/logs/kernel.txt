@@ -1,0 +1,4 @@
+Lean default kernel accepts the solution
+real 811.30
+user 767.82
+sys 11.78

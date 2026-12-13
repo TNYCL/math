@@ -1,0 +1,86 @@
+\section{Introduction}\label{sec:introduction}
+
+An addition table has one column for each element of \(A\) and one row for
+each element of \(B\). Crossing out a single cell in every row can remove
+a sum altogether only if every representation of that sum is crossed out.
+Different rows may choose the same column. For example, use columns
+\(0,\ldots,4\) and rows \(0,\ldots,3\) modulo 13. Cross out column 0
+in row 0 and column 4 in every other row. The eight sums \(0,\ldots,7\)
+shrink to \(1,\ldots,6\). How many sums must survive in general?
+
+Let \(A,B\subseteq\Fp\) with \(p\) prime. Set \(m=|A|\), \(n=|B|\).
+For \(f\colon B\to A\), define
+\[
+  S_f(A,B)=\{a+b:a\in A,\ b\in B,\ a\ne f(b)\}.
+\]
+All sums are taken in \(\Fp\). We abbreviate \(S_f(A,B)\) to \(S\).
+
+\begin{theorem}[Ouyang's Conjecture 1.13, nonempty case]\label{thm:main}
+Suppose that \(1\le n\le m\) and \(m+2n\le p\). For every function
+\(f\colon B\to A\) one has
+\[
+  |S_f(A,B)|\ge m+n-3.
+\]
+\end{theorem}
+
+The question appears in Ouyang~\cite[Conjecture~1.13]{ouyang}.
+For the ordinary sumset the Cauchy--Davenport theorem gives at least
+\(m+n-1\) sums in this size range. Deleting \(n\) cells could in principle
+cost as many as \(n\) values. The theorem limits the loss relative to the
+Cauchy--Davenport bound to two, independently of the number of rows.
+
+\begin{theorem}[Exact minimum]\label{thm:minimum}
+Fix \(p,m,n\) with \(0\le n\le m\) and \(m+2n\le p\). Over all pairs
+of sets of the prescribed sizes and all functions \(f\colon B\to A\),
+\[
+  \min |S_f(A,B)|=
+  \begin{cases}
+    0 & \text{if } n=0,\\
+    m-1 & \text{if } n=1,\\
+    m+n-3 & \text{if } n\ge2.
+  \end{cases}
+\]
+\end{theorem}
+
+The empty-set convention matters. If the statement is read with no
+nonemptiness hypothesis, the inequality fails exactly for \(n=0\) and
+\(m\ge4\). The issue disappears as soon as there is one row.
+
+\begin{theorem}[Optimal coefficient]\label{thm:coefficient}
+For a real number \(c\), the condition \(m+cn\le p\) implies
+\(|S_f(A,B)|\ge m+n-3\) for all primes and all choices with
+\(1\le n\le m\) if and only if \(c\ge2\). For each \(c<2\) and every
+sufficiently large prime there are examples with both \(m+n<p\) and
+\(m+cn<p\) for which \(|S_f(A,B)|=m+n-4\).
+\end{theorem}
+
+The negative direction follows from Lev's construction~\cite{lev}, in the
+form recorded by Ouyang~\cite[Theorem~1.11(i)]{ouyang}. We give the details
+to make the quantifiers in Theorem~\ref{thm:coefficient} explicit.
+
+\subsection{Context and plan}
+Duan, Ouyang and Wang~\cite[p.~1]{dow} describe an earlier theorem of
+Huicochea for arbitrary maps. With the sets named as above, it requires a
+sufficiently large prime and the additional margin
+\(m+2n\le p-1800p^{31/32}\). Theorem~\ref{thm:main} includes the boundary
+\(m+2n=p\) and all primes.
+
+The first step is to keep track of missing sums. If the bound fails, a
+single set of \(p+4-m-n\) residues meets every translated row in at most one
+point. This converts the problem into the study of unusually small
+intersections. By duality we can work on the smaller side of that problem.
+
+We first count layers of translations and use the second moment to control
+growth. The resulting bounds on short directions and on the largest
+intersection reduce the problem to \(9\le n\le96\) and \(p\le251\).
+For the remaining primes, the first three moments impose joint constraints on
+three integer distributions. An explicit finite family of weighted
+inequalities rules out every admissible set of parameters.
+
+The numerical part is a computer-assisted proof. Its finite tasks are stated
+in terms of integer inequalities below. The accompanying Lean library
+contains the full derivations, the certificates, and the proof that the
+parameter ranges cover every possible violation. A \guide{} relates the
+mathematical statements to their declarations. For an introduction
+by example, see the \href{\repository/blob/main/reasoning_traces/function-restricted-sumsets.pdf}{four-page guide} and its
+\href{\repository/blob/main/preprints/Function-restricted-sumsets-in-prime-fields-December-13-2026/table.html}{interactive addition table}.

@@ -1,0 +1,6 @@
+⚠ [2592/2593] Built ComparatorChallenges.Ouyang (2.1s)
+warning: ComparatorChallenges/Ouyang.lean:17:8: declaration uses `sorry`
+warning: ComparatorChallenges/Ouyang.lean:23:8: declaration uses `sorry`
+warning: ComparatorChallenges/Ouyang.lean:30:8: declaration uses `sorry`
+warning: ComparatorChallenges/Ouyang.lean:37:8: declaration uses `sorry`
+Build completed successfully (2593 jobs).

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ComparatorChallenges.Ouyang",
+  "solution_module": "Ouyang",
+  "theorem_names": [
+    "Ouyang.ouyang_explicit",
+    "Ouyang.ouyang_explicit_iff",
+    "Ouyang.exact_minimum",
+    "Ouyang.coefficient_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

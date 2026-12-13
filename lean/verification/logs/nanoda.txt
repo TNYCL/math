@@ -1,0 +1,260 @@
+theorem Ouyang.ouyang_explicit :
+  forall {p : Nat} (hp : Nat.Prime p) (A B : Finset (ZMod p))
+    (f :
+      Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+        (fun (x : ZMod p) => Membership.mem A x)),
+  Finset.Nonempty B → LE.le (Finset.card B) (Finset.card A) → LE.le
+      (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B))) p →
+  LE.le
+    (HSub.hSub (HAdd.hAdd (Nat.cast (Finset.card A)) (Nat.cast (Finset.card B))) (OfNat.ofNat 3))
+    (Nat.cast
+      (Set.ncard
+        (Set.ofPred
+          (fun (z : ZMod p) =>
+          Exists
+            (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+            Exists
+              (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+              And (Ne a (f b)) (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))) :=
+  _
+
+theorem Ouyang.ouyang_explicit_iff :
+  forall {p : Nat} (hp : Nat.Prime p) (A B : Finset (ZMod p))
+    (f :
+      Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+        (fun (x : ZMod p) => Membership.mem A x)),
+  LE.le (Finset.card B) (Finset.card A) → LE.le
+      (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B))) p →
+  Iff
+    (LE.le
+      (HSub.hSub (HAdd.hAdd (Nat.cast (Finset.card A)) (Nat.cast (Finset.card B))) (OfNat.ofNat 3))
+      (Nat.cast
+        (Set.ncard
+          (Set.ofPred
+            (fun (z : ZMod p) =>
+            Exists
+              (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+              Exists
+                (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+                And (Ne a (f b)) (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))))
+    (Or (Finset.Nonempty B) (LE.le (Finset.card A) (OfNat.ofNat 3))) :=
+  _
+
+theorem Ouyang.exact_minimum :
+  forall {p m n : Nat},
+  Nat.Prime p → LE.le n m → LE.le (HAdd.hAdd m (HMul.hMul (OfNat.ofNat 2) n)) p → IsLeast
+    (Set.ofPred
+      (fun (r : Nat) =>
+      Exists
+        (fun (A : Finset (ZMod p)) =>
+        Exists
+          (fun (B : Finset (ZMod p)) =>
+          Exists
+            (fun (f :
+                Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+                  (fun (x : ZMod p) => Membership.mem A x)) =>
+            And (Eq (Finset.card A) m)
+              (And (Eq (Finset.card B) n)
+                (Eq
+                  (Set.ncard
+                    (Set.ofPred
+                      (fun (z : ZMod p) =>
+                      Exists
+                        (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+                        Exists
+                          (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+                          And (Ne a (f b)) (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))
+                  r)))))))
+    (ite (Eq n (OfNat.ofNat 0)) (OfNat.ofNat 0)
+      (ite (Eq n (OfNat.ofNat 1)) (HSub.hSub m (OfNat.ofNat 1))
+        (HSub.hSub (HAdd.hAdd m n) (OfNat.ofNat 3)))) :=
+  _
+
+theorem Ouyang.ouyang_1_13 : Ouyang.Conjecture := _
+
+theorem Ouyang.ouyang_function :
+  forall {p : Nat} (hp : Nat.Prime p) (A B : Finset (ZMod p))
+    (f :
+      Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+        (fun (x : ZMod p) => Membership.mem A x)),
+  Finset.Nonempty B → LE.le (Finset.card B) (Finset.card A) → LE.le
+      (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B))) p →
+  LE.le (HAdd.hAdd (Finset.card A) (Finset.card B))
+    (HAdd.hAdd (Finset.card (Ouyang.functionSumset A B f)) (OfNat.ofNat 3)) :=
+  _
+
+theorem Ouyang.literal_fails : Not Ouyang.LiteralStatement := _
+
+theorem Ouyang.sharp_for_sizes :
+  forall {p m n : Nat},
+  LE.le (OfNat.ofNat 2) n → LE.le n m → LE.le (HAdd.hAdd m (HMul.hMul (OfNat.ofNat 2) n)) p →
+  Exists
+    (fun (A : Finset (ZMod p)) =>
+    Exists
+      (fun (B : Finset (ZMod p)) =>
+      Exists
+        (fun (f : ZMod p → ZMod p) =>
+        And (Eq (Finset.card A) m)
+          (And (Eq (Finset.card B) n)
+            (And (Ouyang.ValidMap A B f)
+              (Eq (HAdd.hAdd (Finset.card (Ouyang.restricted A B f)) (OfNat.ofNat 3))
+                (HAdd.hAdd m n))))))) :=
+  _
+
+theorem Ouyang.bound_iff :
+  forall {p : Nat} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ZMod p → ZMod p),
+  LE.le (Finset.card B) (Finset.card A) → LE.le
+      (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B))) p →
+  Iff (Ouyang.LowerBound A B f) (Or (Finset.Nonempty B) (LE.le (Finset.card A) (OfNat.ofNat 3))) :=
+  _
+
+theorem Ouyang.lev_seventeen :
+  let A : Finset (ZMod (OfNat.ofNat 17)) := Ouyang.levColumns (OfNat.ofNat 17) (OfNat.ofNat 5);
+  let B : Finset (ZMod (OfNat.ofNat 17)) := Ouyang.levRows (OfNat.ofNat 17) (OfNat.ofNat 5);
+  let f : ZMod (OfNat.ofNat 17) → ZMod (OfNat.ofNat 17) :=
+    Ouyang.levChoice (OfNat.ofNat 17) (OfNat.ofNat 5);
+  And
+    (Eq A
+      (Insert.insert (OfNat.ofNat 0)
+        (Insert.insert (OfNat.ofNat 5)
+          (Insert.insert (OfNat.ofNat 10)
+            (Insert.insert (OfNat.ofNat 11)
+              (Insert.insert (OfNat.ofNat 12)
+                (Insert.insert (OfNat.ofNat 13)
+                  (Insert.insert (OfNat.ofNat 14)
+                    (Insert.insert (OfNat.ofNat 15) (Singleton.singleton (OfNat.ofNat 16)))))))))))
+    (And
+      (Eq B
+        (Insert.insert (OfNat.ofNat 0)
+          (Insert.insert (OfNat.ofNat 11)
+            (Insert.insert (OfNat.ofNat 12)
+              (Insert.insert (OfNat.ofNat 13)
+                (Insert.insert (OfNat.ofNat 14)
+                  (Insert.insert (OfNat.ofNat 15) (Singleton.singleton (OfNat.ofNat 16)))))))))
+      (And (Eq (Finset.card A) (OfNat.ofNat 9))
+        (And (Eq (Finset.card B) (OfNat.ofNat 7))
+          (And (LT.lt (HAdd.hAdd (Finset.card A) (Finset.card B)) (OfNat.ofNat 17))
+            (And
+              (Eq (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B)))
+                (OfNat.ofNat 23))
+              (And
+                (forall (b : ZMod (OfNat.ofNat 17)), Membership.mem B b → Membership.mem A (f b))
+                (And
+                  (Eq (Ouyang.restricted A B f)
+                    (Insert.insert (OfNat.ofNat 5)
+                      (Insert.insert (OfNat.ofNat 6)
+                        (Insert.insert (OfNat.ofNat 7)
+                          (Insert.insert (OfNat.ofNat 8)
+                            (Insert.insert (OfNat.ofNat 9)
+                              (Insert.insert (OfNat.ofNat 10)
+                                (Insert.insert (OfNat.ofNat 11)
+                                  (Insert.insert (OfNat.ofNat 12)
+                                    (Insert.insert (OfNat.ofNat 13)
+                                      (Insert.insert (OfNat.ofNat 14)
+                                        (Insert.insert (OfNat.ofNat 15)
+                                          (Singleton.singleton (OfNat.ofNat 16))))))))))))))
+                  (LT.lt (HAdd.hAdd (Finset.card (Ouyang.restricted A B f)) (OfNat.ofNat 3))
+                    (HAdd.hAdd (Finset.card A) (Finset.card B)))))))))) :=
+  _
+
+theorem Ouyang.lev_family :
+  forall {p k : Nat},
+  LE.le (OfNat.ofNat 5) k → LE.le (HMul.hMul (OfNat.ofNat 3) k) p → Exists
+    (fun (A : Finset (ZMod p)) =>
+    Exists
+      (fun (B : Finset (ZMod p)) =>
+      Exists
+        (fun (f :
+            Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+              (fun (x : ZMod p) => Membership.mem A x)) =>
+        And (Eq (Finset.card B) (HAdd.hAdd k (OfNat.ofNat 2)))
+          (And (Finset.Nonempty B)
+            (And (LE.le (Finset.card B) (Finset.card A))
+              (And (LT.lt (HAdd.hAdd (Finset.card A) (Finset.card B)) p)
+                (And
+                  (Eq (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B)))
+                    (HAdd.hAdd p (OfNat.ofNat 6)))
+                  (Eq
+                    (HAdd.hAdd
+                      (Set.ncard
+                        (Set.ofPred
+                          (fun (z : ZMod p) =>
+                          Exists
+                            (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+                            Exists
+                              (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+                              And (Ne a (f b))
+                                (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))
+                      (OfNat.ofNat 4)) (HAdd.hAdd (Finset.card A) (Finset.card B)))))))))) :=
+  _
+
+theorem Ouyang.coefficient_failure (c : Real) (hc : LT.lt c (OfNat.ofNat 2)) :
+  Exists
+    (fun (N : Nat) =>
+    forall (p : Nat),
+    Nat.Prime p → LE.le N p → Exists
+      (fun (A : Finset (ZMod p)) =>
+      Exists
+        (fun (B : Finset (ZMod p)) =>
+        Exists
+          (fun (f :
+              Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+                (fun (d : ZMod p) => Membership.mem A d)) =>
+          And (Finset.Nonempty B)
+            (And (LE.le (Finset.card B) (Finset.card A))
+              (And (LT.lt (HAdd.hAdd (Finset.card A) (Finset.card B)) p)
+                (And
+                  (Eq (HAdd.hAdd (Finset.card A) (HMul.hMul (OfNat.ofNat 2) (Finset.card B)))
+                    (HAdd.hAdd p (OfNat.ofNat 6)))
+                  (And
+                    (LT.lt
+                      (HAdd.hAdd (Nat.cast (Finset.card A))
+                        (HMul.hMul c (Nat.cast (Finset.card B)))) (Nat.cast p))
+                    (Eq
+                      (HAdd.hAdd
+                        (Set.ncard
+                          (Set.ofPred
+                            (fun (z : ZMod p) =>
+                            Exists
+                              (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+                              Exists
+                                (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+                                And (Ne a (f b))
+                                  (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))
+                        (OfNat.ofNat 4)) (HAdd.hAdd (Finset.card A) (Finset.card B))))))))))) :=
+  _
+
+theorem Ouyang.coefficient_iff (c : Real) :
+  Iff
+    (forall (p : Nat) (a._@._internal._hyg.0 : Nat.Prime p) (A B : Finset (ZMod p))
+      (f :
+        Subtype (fun (x : ZMod p) => Membership.mem B x) → Subtype
+          (fun (x : ZMod p) => Membership.mem A x)),
+    Finset.Nonempty B → LE.le (Finset.card B) (Finset.card A) → LE.le
+        (HAdd.hAdd (Nat.cast (Finset.card A)) (HMul.hMul c (Nat.cast (Finset.card B))))
+        (Nat.cast p) →
+    LE.le
+      (HSub.hSub (HAdd.hAdd (Nat.cast (Finset.card A)) (Nat.cast (Finset.card B))) (OfNat.ofNat 3))
+      (Nat.cast
+        (Set.ncard
+          (Set.ofPred
+            (fun (z : ZMod p) =>
+            Exists
+              (fun (a : Subtype (fun (x : ZMod p) => Membership.mem A x)) =>
+              Exists
+                (fun (b : Subtype (fun (x : ZMod p) => Membership.mem B x)) =>
+                And (Ne a (f b)) (Eq (HAdd.hAdd (Subtype.val a) (Subtype.val b)) z))))))))
+    (LE.le (OfNat.ofNat 2) c) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 22030 declarations with no errors
+real 355.74
+user 647.21
+sys 28.51

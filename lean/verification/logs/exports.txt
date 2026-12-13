@@ -1,0 +1,6 @@
+45ec835ca057dd2d3db403f8213cc4fa7d6a51905d13b4855f2fa38035bdd508  work/collection/solution.ndjson
+ 240648538 work/collection/solution.ndjson
+45ec835ca057dd2d3db403f8213cc4fa7d6a51905d13b4855f2fa38035bdd508  work/collection/repeated.ndjson
+ 240648538 work/collection/repeated.ndjson
+45ec835ca057dd2d3db403f8213cc4fa7d6a51905d13b4855f2fa38035bdd508  work/collection/edition/final.ndjson
+ 240648538 work/collection/edition/final.ndjson
