@@ -1,0 +1,10 @@
+[package]
+name = "ouyang-search"
+version = "0.1.0"
+edition = "2021"
+default-run = "ouyang-search"
+publish = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

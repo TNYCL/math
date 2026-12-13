@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Kaç farklı toplam kalır? | Ouyang 1.13</title>
+<style>
+:root{
+  --paper:#f6fafa;--ink:#132d39;--muted:#435f67;--green:#006a60;--air:#e1f2ee;
+  --line:#b8ccca;--rust:#a62d26;--rose:#fff0eb;--mark:#ffe59b;
+  --display:Charter,"Bitstream Charter",Cambria,Georgia,serif;
+  font:17px/1.48 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{color:#62777b;cursor:default;text-decoration:none}
+button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{
+  outline:3px solid #125dbd;outline-offset:3px;z-index:2;position:relative
+}
+button:enabled:active{opacity:.75}
+[hidden]{display:none!important}
+main{max-width:1170px;margin:auto;padding:clamp(18px,4vw,54px) clamp(15px,4vw,48px) 28px}
+h1,h2,.formula,.big{font-family:var(--display);line-height:1.08}
+h1{font-size:clamp(2.05rem,4.6vw,3.7rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.38rem,2.3vw,1.95rem);letter-spacing:-.025em}
+.lead{margin-top:11px;color:var(--muted);font-size:1.03rem;max-width:75ch}
+.formula{font-size:clamp(1.3rem,2vw,1.65rem);font-weight:700}
+.switcher{display:flex;gap:1.5rem;margin:24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.switcher button{color:var(--muted);font-size:1rem;font-weight:600;border-bottom:4px solid transparent;padding:10px 1px;margin-bottom:-1px}
+.switcher button[aria-pressed="true"]{color:var(--green);border-color:var(--green)}
+.switcher button:hover,.textButton:enabled:hover{color:var(--green)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.62fr);align-items:center;gap:clamp(22px,4.3vw,68px)}
+.lab>section{min-width:0}
+#capacity{color:var(--green);font-weight:650;margin:7px 0 14px}
+#capacity.out{color:var(--rust)}
+.scroller{padding:5px;margin:0 -5px;max-width:calc(100% + 10px);overflow-x:auto}
+table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:3px;margin:-3px;}
+th{color:var(--green);font-weight:700;font-size:.94rem;height:34px}
+th:first-child{width:50px}
+td{padding:0}
+.cell{display:grid;place-items:center;position:relative;width:100%;height:clamp(42px,5.6vw,60px);border:1px solid #c8dcd9;border-radius:5px;font-family:var(--display);font-size:1.43rem;font-weight:600;color:var(--ink);background:white}
+.cell[aria-pressed="true"]{color:var(--rust);background:var(--rose);border-color:#edc7ba}
+.cell[aria-pressed="true"]::after,.legend s::after{content:"";width:52%;height:2px;background:var(--rust);position:absolute;left:24%;top:calc(50% - 1px);transform:rotate(-18deg)}
+.cell[data-active="true"]{box-shadow:inset 0 0 0 3px #be8301;background:var(--mark);color:var(--ink)}
+.cell:enabled:hover{border-color:var(--green)}
+table.large th:first-child{position:sticky;left:0;z-index:1;background:var(--paper)}
+table.large .cell{height:clamp(38px,4vw,49px);font-size:1.19rem}
+.legend,.actions,.distributionHeading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.legend{font-size:.86rem;color:var(--muted);margin:12px 0 14px}
+.legend s{position:relative;display:inline-grid;place-items:center;height:24px;width:26px;font-family:var(--display);color:var(--rust);text-decoration:none;background:var(--rose);border:1px solid #edc7ba;border-radius:3px}
+.actions{gap:8px 19px;margin-top:12px}
+.primary{background:var(--green);color:white;font-weight:600;padding:10px 17px;border-radius:6px}
+.primary:hover{background:#004e47}
+.textButton{font-size:.9rem;font-weight:600;min-height:38px;text-decoration:underline;text-underline-offset:4px}
+.wheelWrap{display:grid;place-items:center;gap:9px}
+.wheel{width:min(100%,335px);aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate}
+.wheel::before{content:"";border:1px solid var(--line);position:absolute;inset:6.5%;border-radius:50%;z-index:-1}
+.residue{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1.6px dashed #879c9e;border-radius:50%;background:var(--paper);color:var(--muted);font-weight:600;width:clamp(36px,12.6%,45px);aspect-ratio:1;line-height:1}
+.residue[data-present="true"]{background:var(--green);border:2px solid var(--green);color:white}
+.residue[aria-pressed="true"],.residue:hover{background:var(--mark);color:var(--ink);border:2px solid #a87505}
+.wheel .residue:focus-visible{position:absolute}
+.center{text-align:center;width:63%;line-height:1.23}
+.big{display:block;font-size:clamp(3.2rem,5.9vw,4.65rem);letter-spacing:-.035em;color:var(--green)}
+.center span{font-weight:620}
+#balance{display:block;font-size:1.13rem;margin-top:8px}
+#balance.violation{color:var(--rust)}
+#inspect{font-size:.88rem;text-align:center;min-height:2.95em;max-width:36ch;color:var(--muted)}
+.summary{background:var(--air);border-left:4px solid var(--green);padding:16px 19px;margin:23px 0 34px}
+.summary.alert{background:var(--rose);border-color:var(--rust)}
+#values{font-size:1.15rem;font-weight:700;line-height:1.3;font-family:var(--display);overflow-wrap:anywhere}
+#explain{margin-top:6px;max-width:86ch;font-size:.95rem}
+#empty{background:white;padding:23px;border:1px dashed #809b9c;margin:15px 0}
+#empty p{margin-top:12px}
+.distributionHeading{justify-content:space-between}
+#total{color:var(--green);font-weight:600}
+.distribution{margin:12px 0 8px;display:grid;gap:4px}
+.entry{width:100%;display:grid;align-items:center;grid-template-columns:7em minmax(34px,1fr) 6em;gap:12px;padding:7px 10px;border-radius:4px;min-height:40px;text-align:left;font-size:.94rem}
+.entry[aria-pressed="true"]{background:var(--air);color:#00594f;font-weight:700}
+.entry:hover{background:#e7efef}
+.track{height:12px;background:#dce7e7;border-radius:2px;overflow:hidden}
+.fill{display:block;height:100%;background:#719893;min-width:2px}
+.entry[aria-pressed="true"] .fill{background:var(--green)}
+.entry span:last-child{text-align:right}
+details{margin-top:22px;padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details p{max-width:80ch;margin-top:10px}
+.small,footer{font-size:.875rem;color:var(--muted);max-width:88ch}
+footer{margin-top:16px}
+@media(max-width:920px){
+ .lab{grid-template-columns:minmax(0,1fr) 298px;gap:20px}
+ .switcher{gap:8px 18px}
+}
+@media(max-width:800px){
+ .lab{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wheel{width:min(100%,314px)}
+ .summary{margin-top:14px}
+ .switcher{gap:5px 16px;margin:15px 0 21px}
+ .switcher button{font-size:.89rem;padding:9px 0}
+}
+@media(max-width:500px){
+ :root{font-size:16px}
+ h1{max-width:14ch}
+ .lead{font-size:.97rem}
+ .entry{grid-template-columns:5.7em minmax(30px,1fr) 5.2em;gap:7px;padding:6px}
+ th:first-child{width:38px}
+ .switcher{justify-content:space-between;gap:3px}
+ .switcher button{font-size:.83rem}
+ .actions{gap:6px 12px}
+ .primary{padding:9px 12px;font-size:.94rem}
+ .textButton{font-size:.87rem}
+ .cell{height:46px}
+ .summary{padding:14px 13px}
+ .residue{width:12.55%;font-size:.89rem}
+}
+@media(prefers-reduced-motion:no-preference){.cell,.residue,.entry{transition:background-color 130ms,border-color 130ms}}
+@media print{main{padding:0}.lab{grid-template-columns:1fr 240px}.actions,details,.switcher button[aria-pressed=false]{display:none}.cell{height:30pt}.wheel{width:224px}.residue{width:27px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Kaç farklı toplam kalır?</h1>
+<p class="lead">Her satırda bir hücreyi sil. Aynı satırda başka bir hücre seçersen önceki geri gelir. Çemberde bir sayıya dokunarak onu veren tüm hücreleri bulabilirsin.</p>
+</header>
+<noscript>Bu çevrimdışı deney JavaScript gerektirir. Sonuçlar PDF raporunun 1, 2 ve 4. sayfalarında da yer alır.</noscript>
+<nav class="switcher" aria-label="İncelenecek örnek">
+<button type="button" data-which="0" aria-pressed="true">13’te eşitlik</button>
+<button type="button" data-which="1" aria-pressed="false">17’de Lev örneği</button>
+<button type="button" data-which="2" aria-pressed="false">5’te boş B</button>
+</nav>
+<div class="lab">
+<section aria-label="Toplama işlemi">
+<h2 id="tableTitle">13’e göre toplama</h2>
+<p id="capacity"></p>
+<div class="scroller" id="scroller">
+<table id="grid" aria-label="Sütunlar A, satırlar B. Bir hücreyi silmek için seç."></table>
+</div>
+<div class="legend" id="legend">
+<span><s aria-hidden="true">5</s> Silinmiş hücre</span><span><b>a</b> sütun, <b>b</b> satır</span>
+</div>
+<div id="empty" hidden>
+<strong>A = {0, 1, 2, 3} ve B = ∅</strong>
+<p>Dört sütun var, hiç satır yok. Silinecek hücre de yok. Boş kümeden A’ya yalnızca bir fonksiyon var.</p>
+</div>
+<div class="actions" id="controls">
+<button type="button" class="primary" id="randomize">Başka seçim dene</button>
+<button type="button" class="textButton" id="undo">Geri al</button>
+<button type="button" class="textButton" id="reset">İlk seçime dön</button>
+</div>
+</section>
+<figure class="wheelWrap">
+<div class="wheel" id="wheel" role="group" aria-label="Kalıntılar. Dolu daireler tabloda kalan sayılardır.">
+<div class="center"><strong id="sumCount" class="big"></strong><span>farklı toplam</span><span class="formula" id="balance"></span></div>
+</div>
+<figcaption id="inspect">Dolu daireler kalan toplamları, kesikli daireler eksik sayıları gösterir.</figcaption>
+</figure>
+</div>
+<section class="summary" id="summary" aria-live="polite" aria-atomic="true">
+<p id="values"></p>
+<p id="explain"></p>
+</section>
+<section aria-labelledby="distTitle">
+<div class="distributionHeading"><h2 id="distTitle">Bu tabloda tüm silme seçenekleri</h2><span id="total"></span></div>
+<div class="distribution" id="distribution"></div>
+<p class="small" id="distributionNote"></p>
+</section>
+<details id="notes">
+<summary>Sayım nasıl yapılıyor?</summary>
+<p>Hücredeki sayı, a + b toplamının p’ye bölümünden kalan. Her satırda tam bir hücre siliniyor. Bir sayı başka satırlarda kalsa da farklı toplamlar arasında yalnız bir kez sayılıyor.</p>
+<p>Silme dağılımında A ve B sabit tutuluyor. Her satır için olası kalan kümeler oluşturuluyor. Bunlar bir önceki adımın kümeleriyle birleştiriliyor. Aynı birleşimi veren yolların sayıları toplanıyor. Böylece tüm fonksiyonları sayabiliyoruz.</p>
+<p>Örneklerin sayımı yalnızca bu üç tabloyla ilgili. Bütün asalları kapsayan ispat Lean dosyalarında. Teknik notun 43. bölümü eşitlikleri ve boş kümeyi, 44. bölümü boyut koşulundaki katsayıyı açıklıyor.</p>
+</details>
+<footer>Ouyang’ın 1.13 numaralı varsayımı için çevrimdışı deney. Örneklerin kaynağı sonuç raporunda. Sayfa veri kaydetmez ve bağlantı kurmaz.</footer>
+</main>
+<script>
+"use strict";
+const examples = [
+  {p:13, columns:[0,1,2,3,4], rows:[0,1,2,3], initial:[0,4,4,4]},
+  {p:17, columns:[0,5,10,11,12,13,14,15,16], rows:[0,16,15,14,13,12,11], initial:[0,5,5,5,5,5,10]},
+  {p:5, columns:[0,1,2,3], rows:[], initial:[]}
+];
+const formatNumber = new Intl.NumberFormat("tr-TR");
+const find = id => document.getElementById(id);
+const options = Array.from(document.querySelectorAll("[data-which]"));
+const state = {example:null, choice:[], past:[], marked:null, cells:[], residues:[], lines:[]};
+
+function make(tag, parent, text = "", className = "") {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text) item.textContent = text;
+  parent.append(item);
+  return item;
+}
+function sizeOfMask(mask) {
+  let count = 0;
+  for (; mask; mask &= mask-1) count++;
+  return count;
+}
+function countsFor(example, choice) {
+  const values = Array(example.p).fill(0);
+  example.rows.forEach((b, i) => {
+    for (const a of example.columns) {
+      if (choice[i] !== a) values[(a+b)%example.p]++;
+    }
+  });
+  return values;
+}
+// Bu üç örnekte en çok 17 kalıntı vardır. Aynı kümeye ulaşan yolları birleştir.
+function distributionFor(example) {
+  const {p, columns, rows} = example;
+  let ways = new Map([[0, {count:1, witness:[]}]]);
+  for (const b of rows) {
+    const next = new Map();
+    for (const forbidden of columns) {
+      let mask = 0;
+      for (const a of columns) if (a !== forbidden) mask |= 1 << ((a+b)%p);
+      for (const [prior, entry] of ways) {
+        const key = prior | mask;
+        if (!next.has(key)) next.set(key, {count:0, witness:entry.witness.concat(forbidden)});
+        next.get(key).count += entry.count;
+      }
+    }
+    ways = next;
+  }
+  const buckets = new Map();
+  for (const [mask, entry] of ways) {
+    const value = sizeOfMask(mask);
+    if (!buckets.has(value)) buckets.set(value, {value, count:0, witness:entry.witness});
+    buckets.get(value).count += entry.count;
+  }
+  return Array.from(buckets.values()).sort((a,b) => a.value-b.value);
+}
+function describe(example, size) {
+  const m = example.columns.length, n = example.rows.length, bound = m+n-3;
+  if (!n) return "B boş. Önerilen alt sınır 4 + 0 − 3 = 1, ancak hiç toplam yok. Boş B kabul edilirse eşitsizlik burada bozuluyor.";
+  if (m+2*n>example.p) {
+    if (size<bound) return "Bu seçim 12 toplam bırakıyor. 9 + 7 < 17 koşulu 13 toplamı garanti etmiyor. Lev’in örneğinde 9 + 2 × 7 = 23 olduğundan asıl teoremin koşulu sağlanmıyor.";
+    return "Eşitsizlik bu seçimde sağlanıyor. Bu örnek 9 + 2 × 7 > 17 olduğu için teoremin dışında. Aşağıda 12 toplam bırakan tek seçimi deneyebilirsin.";
+  }
+  if (size===bound) return "Eşitliğe ulaştın. 5 + 4 − 3 = 6 ve bu boyutlarda daha az toplam bırakan bir seçim yok.";
+  return "Kalan farklı toplam sayısı, kanıtlanan 6 alt sınırının " + (size-bound) + " üzerinde. Bir sayıyı tamamen silmek için geçtiği her hücreyi silmen gerekir.";
+}
+function equalChoices(a,b) {
+  return a.length === b.length && a.every((value,index) => value === b[index]);
+}
+function change(choice) {
+  if (equalChoices(state.choice, choice)) return;
+  state.past.push(state.choice.slice());
+  if (state.past.length > 100) state.past.shift();
+  state.choice = choice.slice();
+  refresh();
+}
+function toggleSum(value) {
+  state.marked = state.marked === value ? null : value;
+  refresh();
+}
+function makeGrid() {
+  const {columns, rows, p} = state.example;
+  const grid = find("grid");
+  grid.replaceChildren();
+  grid.className = columns.length>5 ? "large" : "";
+  grid.style.minWidth = columns.length>5 ? "438px" : "255px";
+  find("scroller").scrollLeft = 0;
+  for (const id of ["scroller","controls","legend"]) find(id).hidden = !rows.length;
+  find("empty").hidden = !!rows.length;
+  state.cells = [];
+  if (!rows.length) return;
+  const header = make("tr",make("thead",grid));
+  for (const label of ["b / a",...columns]) make("th",header,String(label)).scope = "col";
+  const body = make("tbody",grid);
+  rows.forEach((b,i) => {
+    const tr = make("tr",body);
+    make("th",tr,String(b)).scope = "row";
+    const row = [];
+    columns.forEach((a,j) => {
+      const value = (a+b)%p;
+      const item = make("button",make("td",tr),String(value),"cell");
+      item.type = "button";
+      item.setAttribute("aria-label",b+" satırı, "+a+" sütunu. "+a+" + "+b+" toplamından kalan "+value+". Bu hücreyi sil.");
+      item.addEventListener("click",() => {
+        const choice = state.choice.slice();
+        choice[i] = a;
+        change(choice);
+      });
+      item.addEventListener("keydown",event => {
+        const shift = {ArrowLeft:[0,-1], ArrowRight:[0,1], ArrowUp:[-1,0], ArrowDown:[1,0]}[event.key];
+        if (!shift) return;
+        event.preventDefault();
+        const target = state.cells[(i+shift[0]+rows.length)%rows.length][(j+shift[1]+columns.length)%columns.length];
+        target.item.focus();
+      });
+      row.push({a,b,value,item});
+    });
+    state.cells.push(row);
+  });
+}
+function makeWheel() {
+  for (const button of state.residues) button.remove();
+  state.residues = [];
+  const p = state.example.p;
+  for (let i=0;i<p;i++) {
+    const theta = 2*Math.PI*i/p;
+    const item = make("button",find("wheel"),String(i),"residue");
+    item.type = "button";
+    item.style.left = (50 + 43.5*Math.sin(theta))+"%";
+    item.style.top = (50 - 43.5*Math.cos(theta))+"%";
+    item.addEventListener("click",() => toggleSum(i));
+    state.residues.push(item);
+  }
+}
+function makeDistribution() {
+  const chart = find("distribution");
+  chart.replaceChildren();
+  const data = distributionFor(state.example);
+  const total = data.reduce((n, entry) => n+entry.count,0);
+  const maximum = Math.max(...data.map(entry => entry.count));
+  const smallest = data[0];
+  state.lines = [];
+  for (const entry of data) {
+    const item = make("button",chart,"","entry");
+    item.type = "button";
+    make("span",item,entry.value+" toplam");
+    const track = make("span",item,"","track");
+    make("span",track,"","fill").style.width = (100*entry.count/maximum)+"%";
+    make("span",item,formatNumber.format(entry.count));
+    item.setAttribute("aria-label", entry.value + " farklı toplam veren " + formatNumber.format(entry.count) + " seçim var. Örnek göster.");
+    item.addEventListener("click",() => {
+      state.marked=null;
+      if (equalChoices(state.choice,entry.witness)) refresh();
+      else change(entry.witness);
+    });
+    state.lines.push({value:entry.value,item});
+  }
+  find("total").textContent = formatNumber.format(total)+" seçim";
+  find("distributionNote").textContent = total === 1 ?
+    "Boş satır kümesinde tek olasılık var." :
+    "Bu sabit A ve B için " + smallest.value +
+    " toplam bırakan " + formatNumber.format(smallest.count) + " seçim var. Bir çubuğa dokunarak o sayı için bir seçim görebilirsin.";
+}
+function refresh() {
+  const example = state.example;
+  const counts = countsFor(example,state.choice);
+  const active = counts.map((value,i) => value ? i : -1).filter(i => i>=0);
+  const total = active.length;
+  const bound = example.rows.length+example.columns.length-3;
+  for (let i=0;i<state.cells.length;i++) {
+    for (const cell of state.cells[i]) {
+      cell.item.setAttribute("aria-pressed",String(state.choice[i]===cell.a));
+      cell.item.dataset.active = String(state.marked===cell.value);
+    }
+  }
+  state.residues.forEach((button,i) => {
+    button.dataset.present = String(counts[i]>0);
+    button.setAttribute("aria-pressed",String(state.marked===i));
+    button.setAttribute("aria-label",i+" kalıntısı. Kalan hücre sayısı "+counts[i]+". Tabloda işaretle.");
+  });
+  for (const entry of state.lines) entry.item.setAttribute("aria-pressed",String(total===entry.value));
+  find("sumCount").textContent=String(total);
+  find("values").textContent="S = " + (total ? "{"+active.join(", ")+"}" : "∅");
+  find("balance").textContent=total+(total<bound?" < ":total===bound?" = ":" > ")+bound;
+  find("balance").className="formula"+(total<bound?" violation":"");
+  find("explain").textContent=describe(example,total);
+  find("summary").className="summary"+(total<bound?" alert":"");
+  find("undo").disabled=!state.past.length;
+  find("reset").disabled=equalChoices(state.choice,example.initial) && state.marked === null;
+  const v=state.marked;
+  if (v===null) find("inspect").textContent = "Dolu daireler kalan toplamları, kesikli daireler eksik sayıları gösterir.";
+  else {
+    const selected = state.cells.flat().filter(cell => cell.value===v);
+    const removed = selected.length-counts[v];
+    find("inspect").textContent = !selected.length ?
+      v + " hiçbir hücrede yok. İşareti kaldırmak için tekrar seç." :
+      v + " sayısını veren " + selected.length + " hücrenin " + removed + " tanesi silindi. Kalan hücre sayısı " + counts[v] + ".";
+  }
+}
+function chooseExample(index) {
+  const example = examples[index];
+  state.example=example;
+  state.choice=example.initial.slice();
+  state.past=[];
+  state.marked=null;
+  options.forEach((button,i) => button.setAttribute("aria-pressed",String(i===index)));
+  const m=example.columns.length, n=example.rows.length, p=example.p;
+  find("tableTitle").textContent = p===13 ? "13’e göre toplama" : p===17 ? "17’ye göre toplama" : "Satır yoksa ne olur?";
+  const formula=m+" + 2 × "+n+" = "+(m+2*n);
+  find("capacity").textContent = !n ? "B boş olduğu için teorem uygulanamaz." :
+    m+2*n===p ? formula+"  ·  Boyut koşulu sağlanıyor." : formula+" > "+p+"  ·  Boyut koşulu sağlanmıyor.";
+  find("capacity").className=(!n || m+2*n>p) ? "out":"";
+  makeGrid();
+  makeWheel();
+  makeDistribution();
+  refresh();
+}
+options.forEach((button,i) => button.addEventListener("click",() => chooseExample(i)));
+find("reset").addEventListener("click",() => {
+  state.marked=null;
+  if (equalChoices(state.choice,state.example.initial)) refresh();
+  else change(state.example.initial);
+});
+find("undo").addEventListener("click",() => {
+  if (state.past.length) state.choice=state.past.pop();
+  refresh();
+});
+find("randomize").addEventListener("click",() => {
+  const columns=state.example.columns;
+  const next=state.choice.map(() => columns[Math.floor(Math.random()*columns.length)]);
+  if (equalChoices(state.choice,next) && next.length) next[0]=columns[(columns.indexOf(next[0])+1)%columns.length];
+  state.marked=null;
+  change(next);
+});
+chooseExample(0);
+</script>
+</body>
+</html>

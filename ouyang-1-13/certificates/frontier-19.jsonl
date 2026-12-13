@@ -1,0 +1,2 @@
+{"p":19,"n":6,"m":6,"x":6,"status":"UNSAT","limit":3,"counts":[1, 30, 220],"maxima":[1, 29, 192],"eligible":29,"nodes":261,"leaves":10}
+{"p":19,"n":6,"m":7,"x":7,"status":"UNSAT","limit":3,"counts":[1, 33, 275],"maxima":[1, 32, 251],"eligible":18,"nodes":148,"leaves":3}

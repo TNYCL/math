@@ -1,0 +1,3 @@
+p=13  silme fonksiyonu=625  dağılım={6: 38, 7: 236, 8: 351}
+p=17  silme fonksiyonu=4782969  dağılım={12: 1, 13: 202, 14: 11009, 15: 190456, 16: 1325553, 17: 3255748}
+p=5  silme fonksiyonu=1  dağılım={0: 1}

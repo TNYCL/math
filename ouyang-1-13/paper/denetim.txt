@@ -1,0 +1,107 @@
+OUYANG 1.13  |  YEREL DOĞRULAMA KAYDI
+13 Aralık 2026  ·  macOS, arm64  ·  İnceleme taslağı
+
+NE KANITLANDI?
+
+p asal ve A, B mod p kalıntı kümeleri olsun. m = |A|, n = |B|, n ≤ m
+ve m + 2n ≤ p varsayılıyor. Her b için yalnızca a = f(b) çifti yasak.
+f, B’den A’ya herhangi bir fonksiyon. S, izin verilen farklı toplamlar.
+
+Ouyang/Exact.lean
+  ouyang_explicit       B boş değilse |S| ≥ m + n − 3.
+  ouyang_explicit_iff   İhlal ancak ve ancak B boş ve m ≥ 4 ise var.
+  exact_minimum         Sabit p, m, n için tüm A, B, f seçimlerinde minimum
+                        n = 0 için 0, n = 1 için m − 1, n ≥ 2 için m + n − 3.
+
+Ouyang/Coefficient.lean
+  coefficient_iff       Boş olmayan kümelerde m + cn ≤ p koşulunun her
+                        asal için yeterli olması tam olarak c ≥ 2 gerektirir.
+  coefficient_failure   Her gerçek c < 2 için yeterince büyük her asalda
+                        m + cn < p ve |S| = m + n − 4 olan örnekler var.
+                        Bu örneklerde m + 2n = p + 6, dolayısıyla asıl
+                        varsayımın boyut koşulu sağlanmıyor.
+
+Tam ifadeler logs/statements.txt dosyasındadır. Kaynak soru ve örnek ailesi
+için M. Ouyang, On restricted sumsets with bounded degree relations,
+https://arxiv.org/pdf/2503.09121v3#page=4 ve aynı metnin 10. sayfası.
+Karşı örnek ailesini Ouyang, V. F. Lev’e atfeder.
+
+ORTAM VE KAPSAM
+
+Lean 4.36.0    611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib 4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Python 3.13.2  ·  Nanoda v0.4.17  ·  Lean dışa aktarma biçimi 3.1.0
+
+lean-toolchain ve lake-manifest.json sürümleri sabitler. Dokuz paketin
+kaynak sürümü kilit dosyasıyla karşılaştırıldı. Ek bağımlılıklar ve derlenmiş
+dosyalar kaynak paketine konulmadı. Kurulum ve komutlar README.md içinde.
+
+1  Temiz derleme                                     logs/clean-build.txt
+
+   ./verify.sh
+
+   Arşivden açılan yeni kaynak kopyasında proje için önceki derleme
+   çıktıları kullanılmadı. Harici bağımlılıkların önbelleği kullanıldı.
+   Lake 3.458 işi başarıyla tamamladı. Betik on iki ana teoremi, iki
+   matematiksel örneği, polinom hesabını ve tamsayı belgelerini sınadı.
+
+   Genel eşitsizlikler bir ihlalin ancak p ≤ 251 iken mümkün olabileceğini
+   gösteriyor. Sonlu kısım 45 asal, 41.415 boyut üçlüsü ve 4.355 tamsayı
+   belgesi içeriyor. Kapsama ve belge geçerliliği Lean içinde ispatlandı.
+   verification/check_tables.py aynı veriyi ayrı bir yöntemle denetledi.
+   Sayısal arama yazılımı ve deneysel günlükler kanıta varsayım sağlamıyor.
+
+2  Teorem ifadeleri ve aksiyomlar         logs/statements.txt, logs/axioms.txt
+
+   lake env lean verification/Statement.lean
+   lake env lean verification/Audit.lean
+
+   On iki ana sonuç ve daha geniş listedeki 201 teorem incelendi. İzin
+   verilen standart aksiyomlar propext, Classical.choice ve Quot.sound.
+   Ana sonuçlar yalnızca bu üçüne dayanıyor. Hiçbirinde sorryAx veya
+   projeye özel bir aksiyom yok.
+
+3  Yerel bildirimleri yeniden denetleme                      logs/replay.txt
+
+   ./verify.sh --replay
+
+   Lean çekirdeği 197 yerel modülde 7.721 bildirimi yeniden denetledi.
+   Bunların 7.249’u farklı teoremler. Derleyicinin yürütme için ürettiği
+   yedi yardımcı tanım ayrıca listeleniyor. Hiçbir teorem atlanmadı.
+
+4  Dışa aktarma ve iki ayrı denetim            logs/kernel.txt, logs/nanoda.txt
+
+   ./verification/external.sh --kernel
+   ./verification/external.sh --nanoda
+
+   On iki ana sonuç için gerekli Lean ve Mathlib bağımlılıkları dâhil edildi.
+   Dışa aktarılan iki yerel dosyanın içeriği aynıydı. Her biri 240.648.538
+   bayt ve 16.086 teorem içerdi. Aşağıdaki SHA-256 değeri bu çalıştırmalarda
+   üretilen geçici ispat dosyalarına aittir. Betik işlem sonunda dosyayı siler.
+
+   45ec835ca057dd2d3db403f8213cc4fa7d6a51905d13b4855f2fa38035bdd508
+
+   leanchecker --from-export boş Lean çekirdeğinden başlayarak ispatı kabul
+   etti. Rust ile yazılmış Nanoda 22.030 bildirimi hatasız denetledi.
+   Nanoda günlüğündeki “:= _” gösterimi yalnızca yazdırma ayarıdır.
+   Yerel modül sayımı ile bağımlılıkları içeren dışa aktarımın kapsamı farklıdır.
+
+5  Örnek tablolar                                     logs/illustrations.txt
+
+   python3 verification/illustration_counts.py
+
+   Sabit A, B için p = 13’te 625 fonksiyonun 38’i altı toplam, p = 17’de
+   4.782.969 fonksiyonun biri on iki toplam verdi. p = 5 örneğinde B boş.
+   Sayım genel ispatın parçası değildir. Etkileşimli tablonun hesapları ve
+   denetimleri tarayıcı olmadan sınandı. Tarayıcıda görsel inceleme yapılmadı.
+
+YENİDEN KONTROL
+
+Arşivi açtıktan sonra ouyang-1-13 klasöründe şu komutu çalıştırın.
+
+   shasum -a 256 -c SHA256SUMS
+
+Bu liste paket dosyalarının içeriğini denetler. İspatı tekrarlamak için
+yukarıdaki komutlar kullanılabilir. Denetim sonuçları matematiksel ifadenin
+literatürdeki önceliğini, makale ile eşleştirmeyi veya açıklama metinlerinin
+doğruluğunu kendiliğinden belgelemiyor. Bağımsız hakem incelemesi yapılmadı.

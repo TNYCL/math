@@ -1,0 +1,341 @@
+Build completed successfully (3458 jobs).
+def Ouyang.row : {p : ℕ} → Finset (ZMod p) → ZMod p → ZMod p → Finset (ZMod p) :=
+fun {p} A b col => Finset.image (fun a => a + b) (A.erase col)
+def Ouyang.restricted : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Finset (ZMod p) :=
+fun {p} A B f => B.biUnion fun b => Ouyang.row A b (f b)
+def Ouyang.ValidMap : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Prop :=
+fun {p} A B f => ∀ b ∈ B, f b ∈ A
+def Ouyang.LowerBound : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Prop :=
+fun {p} A B f => A.card + B.card ≤ (Ouyang.restricted A B f).card + 3
+def Ouyang.Conjecture : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    ∀ (A B : Finset (ZMod p)) (f : ZMod p → ZMod p),
+      A.Nonempty →
+        B.Nonempty → B.card ≤ A.card → A.card + 2 * B.card ≤ p → Ouyang.ValidMap A B f → Ouyang.LowerBound A B f
+def Ouyang.functionSumset : {p : ℕ} → (A B : Finset (ZMod p)) → (↥B → ↥A) → Finset (ZMod p) :=
+fun {p} A B f => B.attach.biUnion fun b => Ouyang.row A ↑b ↑(f b)
+Ouyang.ouyang_1_13 : Ouyang.Conjecture
+Ouyang.ouyang_function {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hb : B.Nonempty)
+  (hx : B.card ≤ A.card) (hcap : A.card + 2 * B.card ≤ p) : A.card + B.card ≤ (Ouyang.functionSumset A B f).card + 3
+Ouyang.sharp_for_sizes {p m n : ℕ} (hn : 2 ≤ n) (hm : n ≤ m) (hcap : m + 2 * n ≤ p) :
+  ∃ A B f, A.card = m ∧ B.card = n ∧ Ouyang.ValidMap A B f ∧ (Ouyang.restricted A B f).card + 3 = m + n
+Ouyang.literal_fails : ¬Ouyang.LiteralStatement
+'Ouyang.ouyang_1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.ouyang_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.sharp_for_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.literal_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.bound_iff {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ZMod p → ZMod p) (hx : B.card ≤ A.card)
+  (hcap : A.card + 2 * B.card ≤ p) : Ouyang.LowerBound A B f ↔ B.Nonempty ∨ A.card ≤ 3
+'Ouyang.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.ouyang_explicit {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hb : B.Nonempty)
+  (hx : B.card ≤ A.card) (hcap : A.card + 2 * B.card ≤ p) :
+  ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard
+Ouyang.ouyang_explicit_iff {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hx : B.card ≤ A.card)
+  (hcap : A.card + 2 * B.card ≤ p) :
+  ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard ↔ B.Nonempty ∨ A.card ≤ 3
+Ouyang.exact_minimum {p m n : ℕ} (hp : Nat.Prime p) (hm : n ≤ m) (hcap : m + 2 * n ≤ p) :
+  IsLeast {r | ∃ A B f, A.card = m ∧ B.card = n ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard = r}
+    (if n = 0 then 0 else if n = 1 then m - 1 else m + n - 3)
+'Ouyang.ouyang_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.ouyang_explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.lev_seventeen :
+  have A := Ouyang.levColumns 17 5;
+  have B := Ouyang.levRows 17 5;
+  have f := Ouyang.levChoice 17 5;
+  A = {0, 5, 10, 11, 12, 13, 14, 15, 16} ∧
+    B = {0, 11, 12, 13, 14, 15, 16} ∧
+      A.card = 9 ∧
+        B.card = 7 ∧
+          A.card + B.card < 17 ∧
+            A.card + 2 * B.card = 23 ∧
+              (∀ b ∈ B, f b ∈ A) ∧
+                Ouyang.restricted A B f = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16} ∧
+                  (Ouyang.restricted A B f).card + 3 < A.card + B.card
+Ouyang.lev_family {p k : ℕ} (hk : 5 ≤ k) (hp : 3 * k ≤ p) :
+  ∃ A B f,
+    B.card = k + 2 ∧
+      B.Nonempty ∧
+        B.card ≤ A.card ∧
+          A.card + B.card < p ∧
+            A.card + 2 * B.card = p + 6 ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard + 4 = A.card + B.card
+Ouyang.coefficient_failure (c : ℝ) (hc : c < 2) :
+  ∃ N,
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        N ≤ p →
+          ∃ A B f,
+            B.Nonempty ∧
+              B.card ≤ A.card ∧
+                A.card + B.card < p ∧
+                  A.card + 2 * B.card = p + 6 ∧
+                    ↑A.card + c * ↑B.card < ↑p ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard + 4 = A.card + B.card
+Ouyang.coefficient_iff (c : ℝ) :
+  (∀ (p : ℕ),
+      Nat.Prime p →
+        ∀ (A B : Finset (ZMod p)) (f : ↥B → ↥A),
+          B.Nonempty →
+            B.card ≤ A.card →
+              ↑A.card + c * ↑B.card ≤ ↑p → ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard) ↔
+    2 ≤ c
+'Ouyang.lev_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.lev_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.coefficient_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.Illustration.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.Worked.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+p= 29  boyut=   3  nokta=   9  belge=  7
+p= 31  boyut=   7  nokta=  86  belge= 26
+p= 37  boyut=  21  nokta= 166  belge= 47
+p= 41  boyut=  33  nokta= 185  belge= 63
+p= 43  boyut=  41  nokta= 211  belge= 65
+p= 47  boyut=  55  nokta= 261  belge= 72
+p= 53  boyut=  81  nokta= 352  belge= 90
+p= 59  boyut= 110  nokta= 426  belge=113
+p= 61  boyut= 121  nokta= 434  belge=123
+p= 67  boyut= 155  nokta= 469  belge=125
+p= 71  boyut= 179  nokta= 388  belge=101
+p= 73  boyut= 192  nokta= 405  belge=114
+p= 79  boyut= 233  nokta= 409  belge=105
+p= 83  boyut= 251  nokta= 362  belge= 96
+p= 89  boyut= 297  nokta= 430  belge=102
+p= 97  boyut= 360  nokta= 646  belge=137
+p=101  boyut= 395  nokta= 611  belge=120
+p=103  boyut= 414  nokta= 724  belge=130
+p=107  boyut= 449  nokta= 634  belge=112
+p=109  boyut= 467  nokta= 743  belge=132
+p=113  boyut= 506  nokta= 644  belge=107
+p=127  boyut= 653  nokta= 716  belge=109
+p=131  boyut= 699  nokta= 611  belge= 96
+p=137  boyut= 769  nokta= 609  belge= 92
+p=139  boyut= 793  nokta= 717  belge= 99
+p=149  boyut= 923  nokta= 651  belge= 95
+p=151  boyut= 949  nokta= 783  belge=113
+p=157  boyut=1028  nokta= 823  belge=120
+p=163  boyut=1116  nokta= 909  belge=115
+p=167  boyut=1175  nokta= 891  belge=107
+p=173  boyut=1263  nokta= 962  belge=105
+p=179  boyut=1358  nokta=1088  belge=100
+p=181  boyut=1392  nokta=1209  belge=110
+p=191  boyut=1557  nokta=1263  belge= 83
+p=193  boyut=1591  nokta=1394  belge= 90
+p=197  boyut=1661  nokta=1337  belge=104
+p=199  boyut=1698  nokta=1456  belge=101
+p=211  boyut=1920  nokta=1497  belge=102
+p=223  boyut=2158  nokta=1487  belge=100
+p=227  boyut=2235  nokta=1370  belge= 88
+p=229  boyut=2272  nokta=1482  belge=100
+p=233  boyut=2340  nokta=1366  belge= 85
+p=239  boyut=2436  nokta=1363  belge= 83
+p=241  boyut=2467  nokta=1477  belge= 96
+p=251  boyut=2592  nokta=1356  belge= 75
+{'primes': 45, 'sizes': 41415, 'windows': 4355, 'weights': 197122, 'energy': 36, 'bands': 413315, 'after_price': 14564, 'losses': 18994, 'after_cube': 3547, 'peak_pairs': 231809, 'points': 35412, 'groups': 1494}
+Ouyang.Definitions  19
+Ouyang.Sharpness  33
+Ouyang.Examples  23
+Ouyang.Reduction  8
+Ouyang.Bounds  17
+Ouyang.Growth  40
+Ouyang.Four  22
+Ouyang.Path  24
+Ouyang.Progression  13
+Ouyang.Square  22
+Ouyang.Vosper  47
+Ouyang.Cuts  11
+Ouyang.Overlap  18
+Ouyang.Hole  18
+Ouyang.Energy  34
+Ouyang.Transfer  14
+Ouyang.Correlation  27
+Ouyang.Simultaneous  17
+Ouyang.Five  36
+Ouyang.Parity  19
+Ouyang.Coordinates  74
+Ouyang.Six  47
+Ouyang.Distribution  14
+Ouyang.Moment  11
+Ouyang.Seven  56
+Ouyang.Box  35
+Ouyang.TwoDirections  66
+Ouyang.Triple  21
+Ouyang.Linear  25
+Ouyang.Davenport  47
+Ouyang.Potential  26
+Ouyang.Boundary  22
+Ouyang.Multiplicity  31
+Ouyang.DirectionBox  12
+Ouyang.StrongMass  34
+Ouyang.LongAtom  26
+Ouyang.Common  19
+Ouyang.Eight  55
+Ouyang.Spread  26
+Ouyang.Bonus  34
+Ouyang.Ramp  28
+Ouyang.SlowShift  23
+Ouyang.Absolute  40
+Ouyang.Finite  14
+Ouyang.HalfShift  17
+Ouyang.Peaks  39
+Ouyang.Approximation  24
+Ouyang.ShortPartner  23
+Ouyang.Compress  10
+Ouyang.PrimeLimit  48
+Ouyang.HighProfile  49
+Ouyang.SparseAtom  22
+Ouyang.Boost  22
+Ouyang.DoublePeak  15
+Ouyang.LastWindow  13
+Ouyang.FlatSmall  37
+Ouyang.SixteenBits  16
+Ouyang.Endpoints  8
+Ouyang.ManyHoles  39
+Ouyang.Peeling  35
+Ouyang.FourAtom  32
+Ouyang.SixScale  26
+Ouyang.ScaleChoice  33
+Ouyang.LongBlock  32
+Ouyang.IntegerHoles  54
+Ouyang.WideGrowth  32
+Ouyang.DoubleBonus  24
+Ouyang.FastPeel  21
+Ouyang.HighFour  23
+Ouyang.Aligned  21
+Ouyang.ShortDirection  29
+Ouyang.NinetySix  80
+Ouyang.Minimum  31
+Ouyang.Dense  31
+Ouyang.DenseShift  29
+Ouyang.ExactMoment  22
+Ouyang.Quadratic  60
+Ouyang.Score  40
+Ouyang.Numeric  12
+Ouyang.Byte  62
+Ouyang.Cubic  21
+Çekirdek dışı yardımcı Ouyang.advanceGain._unsafe_rec
+Ouyang.GainTest  50
+Ouyang.Deviation  8
+Ouyang.CubicBound  16
+Ouyang.Axes  16
+Ouyang.Spectrum  28
+Ouyang.Profile  65
+Ouyang.Digits  51
+Çekirdek dışı yardımcı Ouyang.Packed.monomialCode._unsafe_rec
+Ouyang.Packed  70
+Ouyang.Costs  107
+Çekirdek dışı yardımcı Ouyang.Rule.ctorIdx._impl
+Çekirdek dışı yardımcı Ouyang.combine._unsafe_rec
+Ouyang.Rules  127
+Ouyang.Certificate  44
+Ouyang.HighPair  19
+Ouyang.RangeTests  36
+Ouyang.UnionShift  27
+Çekirdek dışı yardımcı Ouyang.testList._unsafe_rec
+Ouyang.Registry  53
+Ouyang.Tables.P029  10
+Çekirdek dışı yardımcı Ouyang.bestShift._unsafe_rec
+Ouyang.UnionLimit  29
+Ouyang.CubicTest  11
+Ouyang.Tables.P031  28
+Çekirdek dışı yardımcı Ouyang.scanLoss._unsafe_rec
+Ouyang.WindowScan  37
+Ouyang.Tables.P037  40
+Ouyang.Tables.P041  66
+Ouyang.TableScan  9
+Ouyang.Coverage  24
+Ouyang.Tables.P043  56
+Ouyang.Tables.P047  66
+Ouyang.Slices  5
+Ouyang.Tables.P053  70
+Ouyang.Conclusion  14
+Ouyang.Scans.P029  3
+Ouyang.Scans.P031  5
+Ouyang.Tables.P059  86
+Ouyang.Scans.P037  9
+Ouyang.Tables.P061  90
+Ouyang.Scans.P041  11
+Ouyang.Scans.P043  13
+Ouyang.Tables.P067  112
+Ouyang.Tables.P071  94
+Ouyang.Scans.P047  15
+Ouyang.Tables.P073  112
+Ouyang.Scans.P053  19
+Ouyang.Tables.P079  80
+Ouyang.Scans.P059  17
+Ouyang.Tables.P083  58
+Ouyang.Scans.P061  19
+Ouyang.Tables.P089  50
+Ouyang.Tables.P097  62
+Ouyang.Scans.P067  17
+Ouyang.Tables.P101  60
+Ouyang.Scans.P071  19
+Ouyang.Tables.P103  58
+Ouyang.Tables.P107  54
+Ouyang.Scans.P073  21
+Ouyang.Scans.P079  19
+Ouyang.Tables.P109  76
+Ouyang.Tables.P113  62
+Ouyang.Scans.P083  21
+Ouyang.Scans.P089  25
+Ouyang.Tables.P127  70
+Ouyang.Tables.P131  58
+Ouyang.Scans.P097  25
+Ouyang.Scans.P101  27
+Ouyang.Tables.P137  58
+Ouyang.Tables.P139  64
+Ouyang.Tables.P149  60
+Ouyang.Scans.P103  23
+Ouyang.Tables.P151  64
+Ouyang.Scans.P107  25
+Ouyang.Scans.P109  27
+Ouyang.Tables.P157  66
+Ouyang.Scans.P113  29
+Ouyang.Tables.P163  66
+Ouyang.Scans.P127  27
+Ouyang.Scans.P131  29
+Ouyang.Tables.P167  58
+Ouyang.Scans.P137  33
+Ouyang.Scans.P139  29
+Ouyang.Tables.P173  58
+Ouyang.Tables.P179  60
+Ouyang.Scans.P149  35
+Ouyang.Tables.P181  64
+Ouyang.Scans.P151  31
+Ouyang.Tables.P191  60
+Ouyang.Tables.P193  64
+Ouyang.Scans.P157  35
+Ouyang.Scans.P163  33
+Ouyang.Scans.P167  35
+Ouyang.Tables.P197  68
+Ouyang.Scans.P173  39
+Ouyang.Tables.P199  74
+Ouyang.Scans.P179  37
+Ouyang.Tables.P211  84
+Ouyang.Tables.P223  84
+Ouyang.Scans.P181  39
+Ouyang.Scans.P191  39
+Ouyang.Scans.P193  41
+Ouyang.Tables.P227  84
+Ouyang.Scans.P197  43
+Ouyang.Tables.P229  84
+Ouyang.Tables.P233  84
+Ouyang.Tables.P239  86
+Ouyang.Scans.P199  39
+Ouyang.Tables.P241  84
+Ouyang.Scans.P211  41
+Ouyang.Tables.P251  86
+Ouyang.Scans.P223  43
+Ouyang.Scans.P227  45
+Ouyang.Scans.P229  47
+Ouyang.Scans.P233  49
+Ouyang.Scans.P239  47
+Ouyang.Scans.P241  49
+Ouyang.Scans.P251  49
+Ouyang.Main  9
+Ouyang.Exact  25
+Ouyang.Coefficient  60
+Ouyang  0
+Modül 197, bildirim 7721, teorem 7249, farklı teorem adı 7249, hesaplama yardımcısı 7
+real 877.17
+user 756.61
+sys 47.24

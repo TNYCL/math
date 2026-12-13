@@ -1,0 +1,84 @@
+def Ouyang.row : {p : ℕ} → Finset (ZMod p) → ZMod p → ZMod p → Finset (ZMod p) :=
+fun {p} A b col => Finset.image (fun a => a + b) (A.erase col)
+def Ouyang.restricted : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Finset (ZMod p) :=
+fun {p} A B f => B.biUnion fun b => Ouyang.row A b (f b)
+def Ouyang.ValidMap : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Prop :=
+fun {p} A B f => ∀ b ∈ B, f b ∈ A
+def Ouyang.LowerBound : {p : ℕ} → Finset (ZMod p) → Finset (ZMod p) → (ZMod p → ZMod p) → Prop :=
+fun {p} A B f => A.card + B.card ≤ (Ouyang.restricted A B f).card + 3
+def Ouyang.Conjecture : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    ∀ (A B : Finset (ZMod p)) (f : ZMod p → ZMod p),
+      A.Nonempty →
+        B.Nonempty → B.card ≤ A.card → A.card + 2 * B.card ≤ p → Ouyang.ValidMap A B f → Ouyang.LowerBound A B f
+def Ouyang.functionSumset : {p : ℕ} → (A B : Finset (ZMod p)) → (↥B → ↥A) → Finset (ZMod p) :=
+fun {p} A B f => B.attach.biUnion fun b => Ouyang.row A ↑b ↑(f b)
+Ouyang.ouyang_1_13 : Ouyang.Conjecture
+Ouyang.ouyang_function {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hb : B.Nonempty)
+  (hx : B.card ≤ A.card) (hcap : A.card + 2 * B.card ≤ p) : A.card + B.card ≤ (Ouyang.functionSumset A B f).card + 3
+Ouyang.sharp_for_sizes {p m n : ℕ} (hn : 2 ≤ n) (hm : n ≤ m) (hcap : m + 2 * n ≤ p) :
+  ∃ A B f, A.card = m ∧ B.card = n ∧ Ouyang.ValidMap A B f ∧ (Ouyang.restricted A B f).card + 3 = m + n
+Ouyang.literal_fails : ¬Ouyang.LiteralStatement
+'Ouyang.ouyang_1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.ouyang_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.sharp_for_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.literal_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.bound_iff {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ZMod p → ZMod p) (hx : B.card ≤ A.card)
+  (hcap : A.card + 2 * B.card ≤ p) : Ouyang.LowerBound A B f ↔ B.Nonempty ∨ A.card ≤ 3
+'Ouyang.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.ouyang_explicit {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hb : B.Nonempty)
+  (hx : B.card ≤ A.card) (hcap : A.card + 2 * B.card ≤ p) :
+  ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard
+Ouyang.ouyang_explicit_iff {p : ℕ} (hp : Nat.Prime p) (A B : Finset (ZMod p)) (f : ↥B → ↥A) (hx : B.card ≤ A.card)
+  (hcap : A.card + 2 * B.card ≤ p) :
+  ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard ↔ B.Nonempty ∨ A.card ≤ 3
+Ouyang.exact_minimum {p m n : ℕ} (hp : Nat.Prime p) (hm : n ≤ m) (hcap : m + 2 * n ≤ p) :
+  IsLeast {r | ∃ A B f, A.card = m ∧ B.card = n ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard = r}
+    (if n = 0 then 0 else if n = 1 then m - 1 else m + n - 3)
+'Ouyang.ouyang_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.ouyang_explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ouyang.lev_seventeen :
+  have A := Ouyang.levColumns 17 5;
+  have B := Ouyang.levRows 17 5;
+  have f := Ouyang.levChoice 17 5;
+  A = {0, 5, 10, 11, 12, 13, 14, 15, 16} ∧
+    B = {0, 11, 12, 13, 14, 15, 16} ∧
+      A.card = 9 ∧
+        B.card = 7 ∧
+          A.card + B.card < 17 ∧
+            A.card + 2 * B.card = 23 ∧
+              (∀ b ∈ B, f b ∈ A) ∧
+                Ouyang.restricted A B f = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16} ∧
+                  (Ouyang.restricted A B f).card + 3 < A.card + B.card
+Ouyang.lev_family {p k : ℕ} (hk : 5 ≤ k) (hp : 3 * k ≤ p) :
+  ∃ A B f,
+    B.card = k + 2 ∧
+      B.Nonempty ∧
+        B.card ≤ A.card ∧
+          A.card + B.card < p ∧
+            A.card + 2 * B.card = p + 6 ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard + 4 = A.card + B.card
+Ouyang.coefficient_failure (c : ℝ) (hc : c < 2) :
+  ∃ N,
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        N ≤ p →
+          ∃ A B f,
+            B.Nonempty ∧
+              B.card ≤ A.card ∧
+                A.card + B.card < p ∧
+                  A.card + 2 * B.card = p + 6 ∧
+                    ↑A.card + c * ↑B.card < ↑p ∧ {z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard + 4 = A.card + B.card
+Ouyang.coefficient_iff (c : ℝ) :
+  (∀ (p : ℕ),
+      Nat.Prime p →
+        ∀ (A B : Finset (ZMod p)) (f : ↥B → ↥A),
+          B.Nonempty →
+            B.card ≤ A.card →
+              ↑A.card + c * ↑B.card ≤ ↑p → ↑A.card + ↑B.card - 3 ≤ ↑{z | ∃ a b, a ≠ f b ∧ ↑a + ↑b = z}.ncard) ↔
+    2 ≤ c
+'Ouyang.lev_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.lev_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.coefficient_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ouyang.coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

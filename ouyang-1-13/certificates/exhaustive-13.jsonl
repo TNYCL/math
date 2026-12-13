@@ -1,0 +1,7 @@
+{"p":13,"n":3,"m":3,"x":3,"status":"UNSAT","classes":3,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":3,"m":4,"x":4,"status":"UNSAT","classes":7,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":4,"m":4,"x":4,"status":"UNSAT","classes":7,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":3,"m":5,"x":5,"status":"UNSAT","classes":10,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":4,"m":5,"x":5,"status":"UNSAT","classes":10,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":3,"m":6,"x":6,"status":"UNSAT","classes":14,"pairs":0,"nodes":0,"leaves":0}
+{"p":13,"n":3,"m":7,"x":7,"status":"UNSAT","classes":14,"pairs":0,"nodes":0,"leaves":0}

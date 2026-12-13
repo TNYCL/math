@@ -1,0 +1,40 @@
+{"p":31,"n":6,"m":6,"x":6,"status":"UNSAT","limit":3,"counts":[1, 60, 920],"maxima":[1, 59, 874],"eligible":35,"nodes":312,"leaves":10}
+{"p":31,"n":6,"m":7,"x":7,"status":"UNSAT","limit":3,"counts":[1, 69, 1265],"maxima":[1, 68, 1229],"eligible":18,"nodes":164,"leaves":3}
+{"p":31,"n":7,"m":7,"x":7,"status":"UNSAT","limit":3,"counts":[1, 69, 1265],"maxima":[1, 68, 1229],"eligible":208,"nodes":2373,"leaves":62}
+{"p":31,"n":6,"m":8,"x":8,"status":"UNSAT","limit":3,"counts":[1, 77, 1617, 13475],"maxima":[1, 76, 1581, 12140],"eligible":6,"nodes":53,"leaves":0}
+{"p":31,"n":7,"m":8,"x":8,"status":"UNSAT","limit":3,"counts":[1, 77, 1617, 13475],"maxima":[1, 76, 1581, 12140],"eligible":130,"nodes":1500,"leaves":44}
+{"p":31,"n":8,"m":8,"x":8,"status":"UNSAT","limit":4,"counts":[1, 77, 1617, 13475],"maxima":[1, 76, 1581, 12140],"eligible":940,"nodes":12107,"leaves":208}
+{"p":31,"n":6,"m":9,"x":9,"status":"UNSAT","limit":3,"counts":[1, 84, 1960, 18620],"maxima":[1, 83, 1924, 17430],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":9,"x":9,"status":"UNSAT","limit":4,"counts":[1, 84, 1960, 18620],"maxima":[1, 83, 1924, 17430],"eligible":37,"nodes":560,"leaves":13}
+{"p":31,"n":8,"m":9,"x":9,"status":"UNSAT","limit":4,"counts":[1, 84, 1960, 18620],"maxima":[1, 83, 1924, 17430],"eligible":956,"nodes":8824,"leaves":145}
+{"p":31,"n":9,"m":9,"x":9,"status":"UNSAT","limit":4,"counts":[1, 84, 1960, 18620],"maxima":[1, 83, 1924, 17430],"eligible":4304,"nodes":60650,"leaves":639}
+{"p":31,"n":6,"m":10,"x":10,"status":"UNSAT","limit":3,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":6,"m":19,"x":10,"status":"UNSAT","limit":3,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":10,"x":10,"status":"UNSAT","limit":4,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":45,"nodes":417,"leaves":5}
+{"p":31,"n":8,"m":10,"x":10,"status":"UNSAT","limit":4,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":725,"nodes":6695,"leaves":86}
+{"p":31,"n":9,"m":10,"x":10,"status":"UNSAT","limit":5,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":5298,"nodes":57477,"leaves":449}
+{"p":31,"n":10,"m":10,"x":10,"status":"UNSAT","limit":5,"counts":[1, 90, 2280, 23940, 122094],"maxima":[1, 89, 2244, 22842, 96706],"eligible":16788,"nodes":276117,"leaves":2334}
+{"p":31,"n":6,"m":11,"x":11,"status":"UNSAT","limit":3,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":6,"m":18,"x":11,"status":"UNSAT","limit":3,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":11,"x":11,"status":"UNSAT","limit":4,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":17,"nodes":137,"leaves":0}
+{"p":31,"n":7,"m":17,"x":11,"status":"UNSAT","limit":4,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":17,"nodes":137,"leaves":0}
+{"p":31,"n":8,"m":11,"x":11,"status":"UNSAT","limit":4,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":370,"nodes":3668,"leaves":30}
+{"p":31,"n":9,"m":11,"x":11,"status":"UNSAT","limit":5,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":3915,"nodes":42565,"leaves":321}
+{"p":31,"n":10,"m":11,"x":11,"status":"UNSAT","limit":5,"counts":[1, 95, 2565, 29070, 162792],"maxima":[1, 94, 2529, 28014, 138552],"eligible":26556,"nodes":304273,"leaves":1759}
+{"p":31,"n":6,"m":12,"x":12,"status":"UNSAT","limit":3,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":6,"m":17,"x":12,"status":"UNSAT","limit":3,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":12,"x":12,"status":"UNSAT","limit":4,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":2,"nodes":32,"leaves":0}
+{"p":31,"n":7,"m":16,"x":12,"status":"UNSAT","limit":4,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":2,"nodes":32,"leaves":0}
+{"p":31,"n":8,"m":12,"x":12,"status":"UNSAT","limit":4,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":208,"nodes":2242,"leaves":20}
+{"p":31,"n":8,"m":15,"x":12,"status":"UNSAT","limit":4,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":208,"nodes":2242,"leaves":20}
+{"p":31,"n":9,"m":12,"x":12,"status":"UNSAT","limit":5,"counts":[1, 99, 2805, 33660, 201960],"maxima":[1, 98, 2769, 32604, 178362],"eligible":2669,"nodes":28219,"leaves":204}
+{"p":31,"n":6,"m":13,"x":13,"status":"UNSAT","limit":3,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":6,"m":16,"x":13,"status":"UNSAT","limit":3,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":13,"x":13,"status":"UNSAT","limit":4,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":15,"x":13,"status":"UNSAT","limit":4,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":8,"m":13,"x":13,"status":"UNSAT","limit":4,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":100,"nodes":1165,"leaves":5}
+{"p":31,"n":8,"m":14,"x":13,"status":"UNSAT","limit":4,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":100,"nodes":1165,"leaves":5}
+{"p":31,"n":9,"m":13,"x":13,"status":"UNSAT","limit":5,"counts":[1, 102, 2992, 37400, 235620],"maxima":[1, 101, 2956, 36335, 212555],"eligible":3013,"nodes":23610,"leaves":129}
+{"p":31,"n":6,"m":14,"x":14,"status":"UNSAT","limit":3,"counts":[1, 104, 3120, 40040],"maxima":[1, 103, 3084, 38965],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":6,"m":15,"x":14,"status":"UNSAT","limit":3,"counts":[1, 104, 3120, 40040],"maxima":[1, 103, 3084, 38965],"eligible":0,"nodes":0,"leaves":0}
+{"p":31,"n":7,"m":14,"x":14,"status":"UNSAT","limit":4,"counts":[1, 104, 3120, 40040],"maxima":[1, 103, 3084, 38965],"eligible":0,"nodes":0,"leaves":0}
